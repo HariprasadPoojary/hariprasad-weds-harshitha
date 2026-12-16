@@ -223,7 +223,7 @@
 			}
 			.timer {
 				display: flex;
-				margin: 28px auto 0;
+				margin: 0 auto 28px;
 				max-width: 700px;
 			}
 			.timer div {
@@ -602,6 +602,7 @@
 				z-index: 3;
 			}
 			#invitation {
+				position: relative;
 				overflow: clip;
 			}
 			.devotion-track {
@@ -891,30 +892,25 @@
 				width: clamp(34px, 12vw, 74px);
 				left: calc(50% - min(40vw, 328px));
 				transform: translate(-50%, var(--drop, 0px));
-				pointer-events: none;
 			}
 			.lamp.right { left: calc(50% + min(40vw, 328px)) }
 			.pendant {
-				transform-origin: 50% -95%;
-				animation: swing 5.8s ease-in-out infinite alternate;
-			}
-			.right .pendant { animation-delay: -4.8s; animation-duration: 6.4s }
-			@keyframes swing {
-				from { transform: rotate(-2.6deg) }
-				to { transform: rotate(2.6deg) }
+				transform-origin: 50% calc(-1 * var(--chain, 100px));
 			}
 			.pendant::before {
+				pointer-events: none;
 				content: "";
 				position: absolute;
 				bottom: 98%;
 				left: 50%;
 				transform: translateX(-50%);
-				height: 110vh;
+				height: calc(var(--chain, 100px) + 3px);
 				width: 5px;
 				background: radial-gradient(ellipse 2.5px 3.5px, #ffdb73, #a86513 78%, transparent 90%) bottom / 5px 8px repeat-y,
 					linear-gradient(#bd802d,#bd802d) center / 1px 100% no-repeat;
 			}
 			.pendant svg {
+				transform-origin: 50% 0;
 				width: 100%;
 				height: auto;
 				overflow: visible;
@@ -923,7 +919,7 @@
 			}
 			.fire {
 				transform-box: fill-box;
-				transform-origin: center bottom;
+				transform-origin: 50% 74%;
 				animation: flicker 1.17s ease-in-out infinite alternate;
 			}
 			.fire + .fire { animation-delay: -.6s; animation-duration: .88s }
@@ -940,6 +936,143 @@
 				animation-duration: 5.2s;
 			}
 			.intro strong { white-space: nowrap }
+			/* Interactive brass lamps. The button stays in place while its pendant swings. */
+			.lamp {
+				appearance: none;
+				z-index: 2;
+				border: 0;
+				padding: 0;
+				background: transparent;
+				cursor: pointer;
+				-webkit-tap-highlight-color: transparent;
+			}
+			.lamp::after {
+				content: "";
+				position: absolute;
+				inset: -10px -8px;
+				border-radius: 45%;
+			}
+			.pendant { display: block }
+			.lamp:focus-visible { border-radius: 35% }
+			@media (hover: hover) {
+				.lamp:hover .pendant { filter: drop-shadow(0 3px 6px #d9881d80) }
+			}
+			.oil, .scattered, .wave {
+				display: block;
+				position: absolute;
+				pointer-events: none;
+				z-index: 2;
+			}
+			.oil-layer {
+				position: absolute;
+				top: 0;
+				left: calc(50% - min(40vw, 328px));
+				pointer-events: none;
+				z-index: 3;
+			}
+			.oil-layer.right { left: calc(50% + min(40vw, 328px)) }
+			.oil {
+				top: 0;
+				left: 0;
+				width: clamp(4px, 1.35vw, 8px);
+				aspect-ratio: 1;
+				border-radius: 50%;
+				background: radial-gradient(circle at 32% 24%, #fffede 6%, #ffd66d 19%, #e89308 58%, #92430e 98%);
+				box-shadow: inset 0 -.5px .8px #a55914, 0 0 1px #d78926;
+			}
+			.hero { cursor: pointer; -webkit-tap-highlight-color: transparent }
+			.hero .glint, .hero .petal { pointer-events: none }
+			.scatter-lotus {
+				display: block;
+				background: none;
+				border: 0;
+				color: inherit;
+				font-size: inherit;
+				padding: 0;
+				margin: auto;
+				cursor: pointer;
+			}
+			/* Match the two shorelines in the artwork. Clip both taps and waves,
+			   excluding the boat, the banks and the foreground flowers. */
+			.river-touch {
+				position: absolute;
+				left: 0;
+				width: 100%;
+				bottom: 0;
+				height: 15%;
+				border: 0;
+				padding: 0;
+				background: none;
+				cursor: pointer;
+				pointer-events: auto;
+				clip-path: polygon(
+					10% 33%, 33% 28%, 49.5% 17%, 49.5% 5%, 63.8% 5%,
+					64.8% 18%, 70.5% 18%, 71.8% 14%, 86.3% 16%, 86.3% 30%,
+					88% 37%, 84% 37%, 81% 49%, 78.5% 49%, 77% 68%, 77% 81%,
+					75% 76%, 72.5% 79%, 72% 88%, 72% 100%, 23% 100%,
+					21% 78%, 18% 71%, 17% 45%, 14% 50%, 12% 40%
+				);
+			}
+			@media (max-aspect-ratio: 1/1) {
+				.river-touch {
+					height: 10%;
+					clip-path: polygon(
+						13% 31%, 35% 28%, 57% 21%, 57% 12%, 60.5% 12%,
+						62% 26%, 72% 26%, 74.5% 12%, 89.5% 13%, 89.5% 30%,
+						87% 44%, 85% 46%, 83.5% 36%, 81.5% 54%, 78% 61%,
+						74% 64%, 70% 70%, 70% 82%, 65% 80%, 62% 87%, 62% 100%,
+						29% 100%, 27% 79%, 23% 63%, 17% 60%, 15% 52%
+					);
+				}
+			}
+			.river-touch:focus-visible { background: #fff3; outline: none }
+			.wave {
+				width: clamp(88px, 34vw, 230px);
+				aspect-ratio: 5;
+				border: 2px solid #fffbe6;
+				border-radius: 50%;
+				box-shadow: 0 2px 2px #9c632886, inset 0 2px 2px #9754244a;
+			}
+			.scattered {
+				width: 1em;
+				height: 1.44em;
+				border-radius: 80% 35% 72% 35%;
+				background: radial-gradient(ellipse at 20% 10%, #fff1cd, var(--shade) 65%, #ac3a24);
+				box-shadow: inset 1px 0 1px #fff6;
+			}
+			/* A single name line between the divine portrait and the invitation. */
+			.couple-names {
+				position: relative;
+				width: fit-content;
+				margin: 0 auto;
+				font: 600 clamp(22px, 7.25vw, 68px)/1.2 var(--title);
+				color: var(--wine);
+				letter-spacing: -.035em;
+				text-wrap: balance;
+			}
+			.couple-names em {
+				font-weight: 500;
+				color: var(--gold);
+				font-size: .76em;
+			}
+			.couple-names::after {
+				content: "";
+				display: block;
+				width: 70%;
+				margin: .34em auto 0;
+				height: 8px;
+				background:
+					linear-gradient(45deg, transparent 24%, #bd822a 25% 75%, transparent 76%) center / 6px 6px no-repeat,
+					linear-gradient(90deg, transparent, #bf862b 43%, transparent 43% 57%, #bf862b 57%, transparent) center / 100% 1px no-repeat;
+				transform: scaleX(var(--underline, 1));
+			}
+			#invitation .intro {
+				font-size: clamp(21px, 2.4vw, 30px);
+				max-width: 650px;
+				margin: 18px auto 32px;
+			}
+			#invitation .pair .label { font: 600 12px/1.6 "Plus Jakarta Sans", Arial, sans-serif }
+			.devotion-track { margin-bottom: clamp(38px, 5vw, 56px) }
 		</style>
 	</head>
 	<body>
@@ -1039,7 +1172,7 @@
 		</div>
 		<div id="invitationPage" hidden>
 			<header class="hero">
-				<div class="coast" aria-hidden="true">
+				<div class="coast">
 					<picture aria-hidden="true">
 						<source
 							media="(max-aspect-ratio:1/1)"
@@ -1058,6 +1191,7 @@
 						<path d="M39 12h15 M26 34h36 M11 56h12 M56 59h40 M32 74h44"/>
 						<path d="M20 23h12 M32 42h23 M70 49h35 M66 69h16"/>
 					</svg>
+					<button type="button" class="river-touch" aria-label="Make ripples on the river"></button>
 					<div class="flock" aria-hidden="true">
 						<svg viewBox="0 0 32 16"><path d="M0 3Q10 2 16 10Q23 1 32 3Q22 5 16 14Q9 5 0 3"/></svg>
 						<svg viewBox="0 0 32 16"><path d="M0 3Q10 2 16 10Q23 1 32 3Q22 5 16 14Q9 5 0 3"/></svg>
@@ -1065,13 +1199,13 @@
 					</div>
 				</div>
 				<div class="cover">
-					<svg class="lotus" aria-hidden="true">
-						<use href="#lotus" />
-					</svg>
+					<button type="button" class="scatter-lotus" aria-label="Scatter flower petals">
+						<svg class="lotus" aria-hidden="true"><use href="#lotus" /></svg>
+					</button>
 					<p class="label">Wedding Invitation</p>
 					<h1>
 						<span data-field="groom"></span>
-						<span class="amp">&amp;</span>
+						<span class="amp">Weds</span>
 						<span data-field="bride"></span>
 					</h1>
 					<p class="date" data-field="date"></p>
@@ -1093,24 +1227,24 @@
 							<div class="aura" aria-hidden="true">
 								<svg><use href="#wheel" /></svg>
 							</div>
-							<div class="lamp" aria-hidden="true">
-								<div class="pendant">
+							<button type="button" class="lamp" aria-label="Swing the left diya">
+								<span class="pendant" aria-hidden="true">
 									<svg viewBox="0 0 100 117">
 										<use href="#deepam"/>
 										<g class="fire"><use href="#wick" x="10" y="70"/></g>
 										<g class="fire"><use href="#wick" x="90" y="70"/></g>
 									</svg>
-								</div>
-							</div>
-							<div class="lamp right" aria-hidden="true">
-								<div class="pendant">
+								</span>
+							</button>
+							<button type="button" class="lamp right" aria-label="Swing the right diya">
+								<span class="pendant" aria-hidden="true">
 									<svg viewBox="0 0 100 117">
 										<use href="#deepam"/>
 										<g class="fire"><use href="#wick" x="10" y="70"/></g>
 										<g class="fire"><use href="#wick" x="90" y="70"/></g>
 									</svg>
-								</div>
-							</div>
+								</span>
+							</button>
 							<div class="portrait">
 								<img
 									alt="Sri Radha beside Sri Krishna playing the flute, framed by pink lotuses"
@@ -1124,23 +1258,25 @@
 							</div>
 						</div>
 					</div>
-					<h2 class="intro">
+					<h2 class="couple-names">
+						<span data-field="groom"></span> <em>Weds</em> <span data-field="bride"></span>
+					</h2>
+					<p class="intro">
 						With the blessings of our elders and the grace of
 						<strong>Sri Radha–Krishna</strong>, we joyfully invite
-						you to celebrate the wedding of
-					</h2>
+						you to celebrate our wedding.
+					</p>
 					<div class="pair">
 						<div>
-							<h3 data-field="groom"></h3>
+							<h3 class="label">Groom’s parents</h3>
 							<p>
-								Son of <span data-field="groomParents"></span>
+								<span data-field="groomParents"></span>
 							</p>
 							<small data-field="groomAddress"></small>
 						</div>
 						<div>
-							<h3 data-field="bride"></h3>
+							<h3 class="label">Bride’s parents</h3>
 							<p>
-								Daughter of
 								<span data-field="brideParents"></span>
 							</p>
 							<small data-field="brideAddress"></small>
@@ -1154,7 +1290,6 @@
 					<svg class="wheel" aria-hidden="true">
 						<use href="#wheel" />
 					</svg>
-					<h2 id="countTitle">Until our wedding</h2>
 					<div
 						class="timer"
 						role="timer"
@@ -1165,6 +1300,7 @@
 						<div><span>00</span>Minutes</div>
 						<div><span>00</span>Seconds</div>
 					</div>
+					<h2 id="countTitle">Until our wedding</h2>
 				</section>
 				<section class="events">
 					<p class="label">Save the dates</p>
@@ -1492,10 +1628,252 @@
 				animate();
 			}
 
+			// Distances are in bowl widths (about 18 cm), time in seconds.
+			// a and b are the chain and bowl angles measured rightward from vertical.
+			function lampModel(side) {
+				const g = 9.81 / .18, r = .74, inertia = r*r + .28**2;
+				const k = Math.PI / .84;
+				const sloshFreq2 = g * k * Math.tanh(k * .085);
+				let length = 2, a = 0, b = 0, u = 0, v = 0;
+				let surface = 0, flow = 0, time = 0;
+
+				function resize(next) {
+					// Preserve lateral displacement and speed when sticky scrolling
+					// changes the visible chain length. Don't inject a second impulse.
+					const ratio = (length + r) / (next + r);
+					a *= ratio;
+					u *= ratio;
+					length = next;
+				}
+
+				function push() {
+					const coupling = r * Math.cos(a-b);
+					const speed = length*u*Math.cos(a) + r*v*Math.cos(b);
+					const natural = Math.sqrt(g / (length + r));
+					const offset = length*Math.sin(a) + r*Math.sin(b);
+					const limit = Math.min(2.8, natural*Math.sqrt(Math.max(0, .92 - offset*offset)));
+					const impulse = side * Math.max(0, Math.min(2.8, .86*natural, limit - side*speed));
+					const dv = impulse*((r+.065)*Math.cos(b) - coupling*Math.cos(a)) / (inertia - coupling*coupling);
+					u += (impulse*Math.cos(a) - coupling*dv) / length;
+					v += dv;
+					flow += impulse * sloshFreq2/g;
+				}
+
+				function step(dt) {
+					time += dt;
+					// Solve the two coupled torque equations, including pivot friction
+					// and a light breeze. The bowl's mass is concentrated near the rim.
+					const sin = Math.sin(a-b), coupling = r*Math.cos(a-b);
+					const breeze = .72*Math.sin(time*1.31 + side) + .2*Math.sin(time*2.16);
+					const friction = .31*(v-u);
+					const chainForce = -g*Math.sin(a) - r*v*v*sin - 2.17*length*u + friction/length + breeze;
+					const torque = -g*r*Math.sin(b) + length*r*u*u*sin - 2.17*inertia*v - friction + breeze*r;
+					const beta = (torque - coupling*chainForce) / (inertia - coupling*coupling);
+					const alpha = (chainForce - coupling*beta) / length;
+					// First lateral sloshing mode, forced by the acceleration of the bowl.
+					const ax = length*(alpha*Math.cos(a) - u*u*Math.sin(a)) + r*(beta*Math.cos(b) - v*v*Math.sin(b));
+					flow += (sloshFreq2*(b + ax/g - surface) - 5.4*flow)*dt;
+					surface += flow*dt;
+					u += alpha*dt;
+					v += beta*dt;
+					a += u*dt;
+					b += v*dt;
+					return surface;
+				}
+
+				function edge(sign) {
+					const x = .45*sign, y = .72;
+					const dx = x*Math.cos(b) + y*Math.sin(b);
+					const dy = y*Math.cos(b) - x*Math.sin(b);
+					return {
+						x: length*Math.sin(a) + dx,
+						y: length*Math.cos(a) + dy,
+						vx: length*u*Math.cos(a) + v*dy,
+						vy: -length*u*Math.sin(a) - v*dx,
+					};
+				}
+				return {g, resize, push, step, edge, get chain(){return a}, get bowl(){return b}};
+			}
+
+			function wireLamp(button) {
+				const pendant = button.querySelector(".pendant");
+				const bowl = pendant.querySelector("svg");
+				const flames = [...bowl.querySelectorAll(".fire")];
+				const right = button.classList.contains("right");
+				const model = lampModel(right ? -1 : 1);
+
+				// Free drops belong to the section, not the moving or sticky lamp.
+				const layer = document.createElement("div");
+				layer.className = right ? "oil-layer right" : "oil-layer";
+				layer.setAttribute("aria-hidden","true");
+				$("#invitation").append(layer);
+				const beads = [-1,1].map(sign => ({sign, volume:0, node:null}));
+				const falling = [];
+				let width = 1, lastTime, remainder = 0, active = false, frame;
+				const dt = 1/180;
+
+				function makeDrop() {
+					const node = document.createElement("i");
+					node.className = "oil";
+					layer.append(node);
+					return node;
+				}
+				function place(node, x, y, diameter, stretch) {
+					node.style.transform = "translate("+x*width+"px,"+y*width+"px) translate(-50%,-50%) scale("+
+						diameter/Math.sqrt(stretch)+","+diameter*stretch+")";
+				}
+
+				function step() {
+					const slope = model.step(dt);
+					for (const drop of falling) {
+						drop.age += dt;
+						drop.x += drop.vx * dt;
+						drop.y += (drop.vy + .5*model.g*dt)*dt;
+						drop.vy += model.g*dt;
+					}
+					for (const bead of beads) {
+						// Overflow scales with head above the rim to the 3/2 power.
+						// A bead clings until its weight overcomes surface tension.
+						const head = Math.max(0, -.45*bead.sign*slope - .025);
+						if (head > 0) bead.volume += 670 * head**1.5 * dt;
+						else bead.volume = Math.max(0, bead.volume - 2*dt);
+						if (bead.volume < 1) continue;
+						const rim = model.edge(bead.sign);
+						const outflow = .68*Math.sqrt(2*model.g*head);
+						falling.push({
+							node: bead.node || makeDrop(), age:0,
+							x:rim.x, y:rim.y+.094,
+							vx:rim.vx + bead.sign*outflow,
+							vy:rim.vy + .25*outflow,
+						});
+						bead.node = null;
+						bead.volume -= 1;
+					}
+				}
+
+				function paint() {
+					pendant.style.transform = "rotate("+(-model.chain)+"rad)";
+					bowl.style.transform = "rotate("+(model.chain-model.bowl)+"rad)";
+					// Keep each flame attached to its wick and pointing upward.
+					for (const flame of flames) flame.style.rotate = model.bowl+"rad";
+					for (const bead of beads) {
+						if (bead.volume < .001) {
+							bead.node?.remove();
+							bead.node = null;
+							continue;
+						}
+						if (!bead.node) bead.node = makeDrop();
+						const rim = model.edge(bead.sign);
+						const size = Math.cbrt(bead.volume);
+						place(bead.node, rim.x, rim.y + .094*size, size, 1 + .55*bead.volume);
+					}
+					for (let i=falling.length-1; i>=0; i--) {
+						const drop = falling[i];
+						if (drop.age >= .43) {
+							drop.node.remove();
+							falling.splice(i,1);
+							continue;
+						}
+						// The elongated bead rounds out just after it breaks free.
+						const stretch = 1 + .55*Math.exp(-24*drop.age);
+						place(drop.node, drop.x, drop.y, 1, stretch);
+						drop.node.style.opacity = Math.min(1, (.43-drop.age)/.13);
+					}
+				}
+
+				function tick(now) {
+					if (!active) return;
+					// Fixed substeps keep the same swing and spill on 60 and 120 Hz displays.
+					remainder += Math.min(.1, (now - (lastTime ?? now))/1000);
+					lastTime = now;
+					while (remainder >= dt) {
+						step();
+						remainder -= dt;
+					}
+					paint();
+					frame = requestAnimationFrame(tick);
+				}
+				button.addEventListener("click", () => model.push());
+				return (chain, size, visible) => {
+					width = size;
+					model.resize(Math.max(.35, chain/size));
+					if (active === visible) return;
+					active = visible;
+					if (active) {
+						lastTime = undefined;
+						frame = requestAnimationFrame(tick);
+					} else {
+						cancelAnimationFrame(frame);
+						for (const bead of beads) {
+							bead.volume = 0;
+							bead.node = null;
+						}
+						layer.replaceChildren();
+						falling.length = 0;
+					}
+				};
+			}
+
+			function wireScenery(hero) {
+				const river = hero.querySelector(".river-touch");
+				const lastTap = new Map();
+				hero.addEventListener("click", event => {
+					if (event.target.closest("a")) return;
+
+					const target = event.target.closest("button") || event.target;
+					const water = target === river;
+					const surface = water ? river : hero;
+					const bounds = surface.getBoundingClientRect();
+					const rect = target.getBoundingClientRect();
+					// Convert viewport coordinates back to local space after the coastal zoom.
+					const x = ((event.detail ? event.clientX : rect.left + rect.width / 2) - bounds.left) * surface.offsetWidth / bounds.width;
+					const y = ((event.detail ? event.clientY : rect.top + rect.height / 2) - bounds.top) * surface.offsetHeight / bounds.height;
+					if (performance.now() - (lastTap.get(water) ?? -Infinity) < 100) return;
+					lastTap.set(water, performance.now());
+					const palette = ["#ee91a7", "#d74c66", "#eab02f", "#f28533"];
+					for (let i = 0; i < (water ? 4 : 15); i++) {
+						const piece = document.createElement("i");
+						piece.className = water ? "wave" : "scattered";
+						piece.setAttribute("aria-hidden", "true");
+						piece.style.left = x + "px";
+						piece.style.top = y + "px";
+						surface.append(piece);
+						let animation;
+						if (water) {
+							animation = piece.animate([
+								{transform:"translate(-50%,-50%) scale(.05)", opacity:0},
+								{opacity:1, offset:.12},
+								{transform:"translate(-50%,-50%) scale(1.45)", opacity:0}
+							], {duration:1450, delay:i*190, easing:"ease-out", fill:"both"});
+						} else {
+							piece.style.fontSize = (7 + Math.random()*7) + "px";
+							piece.style.setProperty("--shade", palette[i%palette.length]);
+							const distance = Math.min(185, bounds.width*.34);
+							const dx = distance * (Math.random()*2-1);
+							const lift = distance * (.36 + Math.random());
+							const spin = (Math.random()-.5)*920;
+							const frames = Array.from({length: 21}, (_, step) => {
+								const t = step/20;
+								const px = dx*t*(2-t) + 8*Math.sin(t*9);
+								const py = t*(t*distance*1.35 - lift*1.7);
+								return {
+									transform:"translate("+px+"px,"+py+"px) rotate("+spin*t+"deg) rotateY("+540*t+"deg)",
+									opacity: Math.min(1,(1-t)*3),
+								};
+							});
+							animation = piece.animate(frames, {duration:1200+Math.random()*730,fill:"both"});
+						}
+						animation.onfinish = () => piece.remove();
+					}
+				});
+			}
+
 			function animate() {
 				const hero = $(".hero"),
 					count = $(".count"),
 					devotion = $(".devotion");
+				const lamps = [...document.querySelectorAll(".lamp")].map(wireLamp);
+				wireScenery(hero);
 				const eventDates = [
 					...document.querySelectorAll(".event-date"),
 				];
@@ -1548,8 +1926,11 @@
 						"s";
 					hero.insertBefore(petal, $(".cover"));
 				});
-				const track = $(".devotion-track"),
-					families = $("#invitation .pair");
+				const invitation = $("#invitation"),
+					lamp = $(".lamp"),
+					track = $(".devotion-track"),
+					families = $("#invitation .pair"),
+				names = $(".couple-names");
 				const clamp = (x) => Math.max(0, Math.min(1, x));
 				const smooth = (x) => x * x * (3 - 2 * x);
 				let frame;
@@ -1558,7 +1939,11 @@
 					const height = innerHeight;
 					const cover = hero.getBoundingClientRect();
 					const scene = track.getBoundingClientRect();
+					const portrait = devotion.getBoundingClientRect();
+					const chainBase = portrait.top + lamp.offsetTop - invitation.getBoundingClientRect().top;
+					const lampWidth = lamp.getBoundingClientRect().width;
 					const pairTop = families.getBoundingClientRect().top;
+					const nameTop = names.getBoundingClientRect().top;
 					const offset = count.getBoundingClientRect().top;
 					const dates = eventDates.map(
 						(el) => el.getBoundingClientRect().top,
@@ -1586,13 +1971,20 @@
 						"--orbit",
 						(progress - 0.5) * 255 + "deg",
 					);
-					devotion.style.setProperty("--drop", (arrival - 1) * 94 + "px");
+					// Suspend each lamp from the section's top edge, even during sticky scrolling.
+					const drop = (arrival - 1) * 94;
+					const chain = Math.max(0, chainBase + drop);
+					const visible = portrait.top < height + 100 && portrait.bottom > -250;
+					devotion.style.setProperty("--drop", drop + "px");
+					devotion.style.setProperty("--chain", chain + "px");
+					for (const update of lamps) update(chain, lampWidth, visible);
 					devotion.style.setProperty("--halo", 0.6 + 0.4 * arrival);
 					devotion.style.setProperty("--size", 0.5 + 0.54 * arrival);
 					devotion.style.setProperty(
 						"--lift",
 						(1 - arrival) * 24 + "px",
 					);
+					names.style.setProperty("--underline", smooth(clamp((height-nameTop)/(height*.3))));
 					const meet = smooth(
 						clamp((height - pairTop) / (height * 0.32)),
 					);
