@@ -1152,11 +1152,157 @@
 					to { left: 63% }
 				}
 			}
+			/* Keep the name buttons typographically identical to the invitation. */
+			.name-trigger {
+				appearance: none;
+				padding: 0;
+				border: 0;
+				background: none;
+				font: inherit;
+				color: inherit;
+				letter-spacing: inherit;
+				cursor: pointer;
+				vertical-align: baseline;
+				-webkit-tap-highlight-color: transparent;
+			}
+			.cover h1 .name-trigger {
+				width: fit-content;
+				max-width: 100%;
+				margin-inline: auto;
+			}
+			.name-trigger:hover, .name-trigger:focus-visible { color: #a43925 }
+			.name-trigger:active { color: var(--gold) }
+			.name-trigger { position: relative; overflow: visible }
+			.name-trigger.waving { z-index: 3 }
+			.greeting {
+				position: absolute;
+				bottom: calc(100% - .13em);
+				left: 50%;
+				width: min(1.48em, 42vw);
+				aspect-ratio: 286 / 260;
+				transform: translateX(-50%);
+				overflow: hidden;
+				clip-path: ellipse(65% 98% at 50% 2%);
+				pointer-events: none;
+				--outfit: url(#silk);
+				--sleeve: url(#silk);
+				--seam: #a86132;
+			}
+			.couple-names .greeting {
+				width: min(3.25em, 94%);
+				bottom: calc(100% - .26em);
+			}
+			.greeting.bride {
+				transform: translateX(-50%) scaleX(-1);
+				--outfit: #99112a;
+				--sleeve: #efaa6e;
+				--seam: #8d442c;
+			}
+			/* Leave space above the tapped lettering without moving the rest of the card. */
+			.cover .label, .cover .scatter-lotus, .cover .amp {
+				transition: opacity .22s;
+			}
+			.cover h1 .name-trigger[data-field="groom"] {
+				transition: translate .28s ease;
+			}
+			.cover:has(.waving) .label,
+			.cover:has(.waving[data-field="groom"]) .scatter-lotus,
+			.cover:has(.waving[data-field="bride"]) .amp { opacity:0; pointer-events:none }
+			.cover h1:has(.waving[data-field="bride"]) [data-field="groom"] { translate: 0 -.68em }
+			.groom .hers, .bride .his { display:none }
+			.visitor {
+				width:100%;
+				height:100%;
+				stroke:none;
+				overflow:visible;
+				filter: drop-shadow(0 2px 3px #57221827);
+				animation: peek-out 3.25s both;
+			}
+			@keyframes peek-out {
+				0%, 100% { transform:translateY(105%) }
+				0% { animation-timing-function:cubic-bezier(.2,.85,.36,1) }
+				15% { transform:translateY(-2%) }
+				21%,80% { transform:translateY(2%) }
+				85% { transform:translateY(0); animation-timing-function:ease-in }
+			}
+			.visitor .lean { transform-origin:165px 253px; animation: lean-in 3.25s both }
+			@keyframes lean-in {
+				0%,100% { transform:rotate(5deg) }
+				16%,74% { transform:rotate(-3deg) }
+				44% { transform:rotate(1deg) }
+			}
+			.visitor .nod { transform-origin:170px 161px; animation: nod-hello 3.25s both }
+			@keyframes nod-hello {
+				0%,100% { transform:rotate(0) }
+				17%,70% { transform:rotate(-7deg) }
+				40%,82% { transform:rotate(-2deg) }
+			}
+			.visitor .blink { transform-origin: 165px 108px; animation: blink-hello 3.25s both }
+			@keyframes blink-hello {
+				0%,30%,35%,67%,72%,100% { transform:scaleY(1) }
+				32%,69% { transform:scaleY(.08) }
+			}
+			.visitor .wave-arm { transform-origin:82px 235px; animation: wave-elbow .61s .35s 4 ease-in-out }
+			.visitor .wave-hand { transform-origin:55px 164px; animation: wave-wrist .61s .42s 4 ease-in-out }
+			@keyframes wave-elbow {
+				25% { transform:rotate(10deg) }
+				75% { transform:rotate(-8deg) }
+			}
+			@keyframes wave-wrist {
+				25% { transform:rotate(9deg) }
+				75% { transform:rotate(-10deg) }
+			}
+			.visitor .hello-stars { transform-origin:50px 60px; animation: hello-spark .95s .2s 3 both }
+			@keyframes hello-spark {
+				0%,100% { opacity:0; transform:scale(.35) rotate(-9deg) }
+				50% { opacity:1; transform:scale(1.18) rotate(6deg) }
+			}
 		</style>
 	</head>
 	<body>
 		<svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
 			<defs>
+				<!-- Shared artwork for the two waving figures. -->
+				<radialGradient id="complexion" cx=".38" cy=".46" r=".62">
+					<stop stop-color="#ffd39a"/><stop offset=".7" stop-color="#f3aa70"/><stop offset="1" stop-color="#d5794b"/>
+				</radialGradient>
+				<linearGradient id="silk" x2=".8" y2=".3">
+					<stop stop-color="#ffedbf"/><stop offset=".44" stop-color="#fff9e5"/><stop offset="1" stop-color="#dfad61"/>
+				</linearGradient>
+				<linearGradient id="pallu" x2=".85" y2=".34">
+					<stop stop-color="#81132b"/><stop offset=".55" stop-color="#dc3147"/><stop offset="1" stop-color="#961431"/>
+				</linearGradient>
+				<linearGradient id="hairShade" x2=".27" y2=".92">
+					<stop stop-color="#56342d"/><stop offset=".48" stop-color="#342022"/><stop offset="1" stop-color="#20151c"/>
+				</linearGradient>
+				<radialGradient id="blush">
+					<stop stop-color="#df5944" stop-opacity=".58"/><stop offset="1" stop-color="#df5944" stop-opacity="0"/>
+				</radialGradient>
+				<g id="jasmine" stroke="#edc887" stroke-width=".7" fill="ivory">
+					<circle cx="-5" r="5.5"/><circle cx="5" r="5.5"/><circle cy="-5" r="5.5"/><circle cy="5" r="5.5"/>
+					<circle r="3" fill="#ffbd43"/>
+				</g>
+				<g id="jhumka" stroke="#ac571a" stroke-width="1.4" fill="url(#brass)">
+					<circle r="8"/><circle r="4" fill="#c62539"/>
+					<path d="M0 8V14M-12 25Q-11 12 0 12T12 25Z"/>
+					<path d="M-9 25V29M-4 25V31M1 25V32M6 25V30M10 25V29" stroke="#ffdf84" stroke-width="4"/>
+				</g>
+				<g id="wedding-eye">
+					<path fill="#fffcf0" d="M-15 0Q-4-20 13-1Q7 11-6 8Q-13 6-15 0"/>
+					<ellipse cy="-1" rx="9.4" ry="10" fill="#583023"/>
+					<ellipse cy="-2" rx="7.2" ry="8" fill="#27171b"/>
+					<circle cx="-3" cy="-5" r="3.1" fill="white"/>
+					<circle cx="4" cy="2" r="1.5" fill="#ffe6af"/>
+					<path fill="#28171b" d="M-17 2Q-5-23 15 0Q-3-14-17 2"/>
+				</g>
+				<g id="open-palm" fill="url(#complexion)" stroke="#9b482c" stroke-width="2">
+					<path d="M45 166Q44 155 36 147L23 130C18 123 25 118 30 123L40 133L32 107C30 99 39 97 41 104L48 124L46 96C46 88 55 88 56 96L58 123L62 99C64 91 73 94 71 103L67 128Q82 112 87 120C91 126 77 133 76 145Q75 154 66 162L67 168Z"/>
+					<path fill="none" stroke="#c47145" d="M46 134Q57 129 63 135M69 135Q60 140 62 149"/>
+				</g>
+				<g id="gold-spark" fill="#ffdd70" stroke="#b37624" stroke-width="1">
+					<path d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/>
+				</g>
+
 				<linearGradient id="bark" x1="0" x2=".96" y1="0" y2=".28">
 					<stop stop-color="#5e381d"/><stop offset=".28" stop-color="#a5693d"/>
 					<stop offset=".57" stop-color="#e4b677"/><stop offset=".86" stop-color="#895a31"/>
@@ -1269,6 +1415,142 @@
 				</symbol>
 			</defs>
 		</svg>
+		<template id="greeting-art">
+			<span class="greeting" aria-hidden="true">
+				<svg class="visitor" viewBox="-6 0 286 260">
+					<g class="lean">
+						<!-- Front-facing wedding portraits, clipped at the top of the lettering. -->
+						<path fill="var(--outfit)" stroke="var(--seam)" stroke-width="2" d="M88 286L99 213Q103 181 142 175H192Q239 175 246 210L259 286Z"/>
+						<path fill="url(#complexion)" stroke="#a25538" d="M143 143L141 177Q163 214 191 177L187 143Z"/>
+						<g class="his">
+							<path fill="url(#silk)" stroke="#bd8227" stroke-width="2" d="M138 167Q150 177 164 177L166 192Q146 190 135 181ZM193 166Q184 176 167 177V192L197 180Z"/>
+							<path stroke="#ba7831" stroke-width="2" d="M165 190V278"/>
+							<g fill="url(#brass)" stroke="#b67c2b">
+								<circle cx="172" cy="202" r="4"/><circle cx="172" cy="223" r="4"/><circle cx="172" cy="244" r="4"/>
+							</g>
+							<path fill="url(#pallu)" stroke="#853a23" d="M198 173Q211 170 231 184L239 286H206Z"/>
+							<path stroke="#ffc255" stroke-width="6" d="M221 181L230 280"/>
+							<path stroke="#ffe69d" stroke-width="4" stroke-dasharray="2 9" d="M212 178L221 280"/>
+							<path stroke="#b8813a" stroke-width="17" d="M132 178Q138 263 167 261T199 178"/>
+							<path stroke="#fff9e3" stroke-width="16" stroke-dasharray="1 5" d="M132 178Q138 263 167 261T199 178"/>
+							<path stroke="#c12439" stroke-width="16" stroke-dasharray="6 32" d="M132 178Q138 263 167 261T199 178"/>
+						</g>
+						<g class="hers">
+							<!-- Pleated silk, gold temple zari and kasu mala. -->
+							<path fill="#8d122c" stroke="#8b1926" d="M119 175Q137 169 142 176Q165 206 190 175L215 178L233 285H106Z"/>
+							<path fill="url(#pallu)" stroke="#81162e" d="M197 172Q225 170 230 185L239 285H109L106 230Q162 222 197 172"/>
+							<path stroke="#ecaa26" stroke-width="17" d="M106 242Q172 230 208 173"/>
+							<path stroke="#ffef9a" stroke-width="3" d="M106 235Q166 224 200 171M106 249Q176 238 216 176"/>
+							<path stroke="#8c1527" stroke-width="8" stroke-dasharray="1 10" d="M106 242Q172 230 208 173"/>
+							<path fill="#f9c44a" d="M112 252L129 248L124 262ZM136 246L153 240L150 255ZM158 237L174 227L175 242ZM180 223L192 211L196 226ZM199 205L210 190L215 205Z"/>
+							<path stroke="#ffcf4b" stroke-width="11" d="M139 170Q165 189 192 170"/>
+							<path stroke="#a81e39" stroke-width="5" stroke-dasharray="1 8" d="M139 170Q165 189 192 170"/>
+							<path stroke="#f1a724" stroke-width="5" d="M132 175Q165 252 200 175"/>
+							<path stroke="#ffdf70" stroke-width="11" stroke-dasharray=".1 11.6" d="M129 177Q165 263 204 177"/>
+							<path stroke="#b37211" stroke-width="4" stroke-dasharray=".1 11.6" d="M129 177Q165 263 204 177"/>
+							<circle cx="166" cy="223" r="13" fill="url(#brass)" stroke="#af6d10" stroke-width="2"/>
+							<circle cx="166" cy="223" r="6" fill="#13644d" stroke="#fff6af" stroke-width="2"/>
+							<circle cx="166" cy="238" r="4" fill="#fff5ce"/>
+							<!-- Jasmine and gold ornaments around a long plait. -->
+							<path stroke="#27161b" stroke-width="26" d="M218 125Q248 170 221 260"/>
+							<path stroke="#49312b" stroke-width="17" stroke-dasharray="4 13" d="M224 160Q239 182 220 270"/>
+							<g fill="url(#brass)" stroke="#b57410">
+								<circle cx="230" cy="195" r="9"/><circle cx="228" cy="222" r="8"/><circle cx="224" cy="248" r="7"/>
+							</g>
+							<use href="#jasmine" x="240" y="159"/><use href="#jasmine" x="242" y="174"/>
+							<use href="#jasmine" x="225" y="179"/><use href="#jasmine" x="218" y="189"/>
+						</g>
+						<path stroke="var(--seam)" stroke-width="42" d="M119 205Q106 230 82 235"/>
+						<path stroke="var(--outfit)" stroke-width="38" d="M119 205Q106 230 82 235"/>
+						<path stroke="#eab63b" stroke-width="5" d="M92 204L121 231M88 212L115 238"/>
+						<g class="nod">
+							<g class="hers">
+								<path fill="url(#hairShade)" d="M96 129C53 4 268-30 236 119L229 166L113 152Z"/>
+								<g>
+									<use href="#jasmine" x="89" y="126"/>
+									<use href="#jasmine" x="85" y="113"/>
+									<use href="#jasmine" x="84" y="99"/>
+									<use href="#jasmine" x="85" y="85"/>
+									<use href="#jasmine" x="89" y="72"/>
+									<use href="#jasmine" x="95" y="60"/>
+									<use href="#jasmine" x="103" y="49"/>
+									<use href="#jasmine" x="113" y="39"/>
+									<use href="#jasmine" x="125" y="31"/>
+									<use href="#jasmine" x="137" y="26"/>
+									<use href="#jasmine" x="151" y="22"/>
+									<use href="#jasmine" x="165" y="21"/>
+									<use href="#jasmine" x="179" y="22"/>
+									<use href="#jasmine" x="193" y="26"/>
+									<use href="#jasmine" x="206" y="31"/>
+									<use href="#jasmine" x="217" y="39"/>
+									<use href="#jasmine" x="227" y="49"/>
+									<use href="#jasmine" x="235" y="60"/>
+									<use href="#jasmine" x="241" y="72"/>
+									<use href="#jasmine" x="245" y="85"/>
+									<use href="#jasmine" x="246" y="99"/>
+									<use href="#jasmine" x="245" y="113"/>
+									<use href="#jasmine" x="241" y="126"/>
+								</g>
+							</g>
+							<g fill="url(#complexion)" stroke="#a25538" stroke-width="2">
+								<ellipse cx="103" cy="111" rx="13" ry="17"/>
+								<ellipse cx="227" cy="111" rx="13" ry="17"/>
+								<path d="M103 92Q103 41 164 39Q227 35 228 88L225 119C222 150 192 168 165 171C139 169 109 149 106 121Z"/>
+							</g>
+							<ellipse cx="127" cy="128" rx="17" ry="10" fill="url(#blush)"/>
+							<ellipse cx="202" cy="128" rx="17" ry="10" fill="url(#blush)"/>
+							<path d="M117 91Q128 81 146 89M181 89Q195 80 211 90" stroke="#452324" stroke-width="4.8"/>
+							<g class="blink">
+								<use href="#wedding-eye" x="134" y="108"/><use href="#wedding-eye" x="193" y="108"/>
+								<path class="hers" fill="#321c23" d="M119 107L112 100L125 101ZM208 107L215 100L202 101Z"/>
+							</g>
+							<path stroke="#bc653e" stroke-width="2.5" d="M162 113Q155 126 166 125"/>
+							<path fill="#8b2133" d="M143 136Q163 143 185 135Q178 155 163 154Q151 153 143 136"/>
+							<path fill="#fff9ec" d="M147 137Q164 142 181 136Q166 151 147 137"/>
+							<path fill="#eb6573" d="M155 151Q162 145 173 151Q164 157 155 151"/>
+							<g class="his">
+								<path fill="url(#hairShade)" d="M104 112Q95 99 93 80Q79 58 100 42Q94 22 125 28Q135 4 168 18Q199 1 224 27Q249 32 241 57Q256 80 227 111L218 75Q207 69 203 49Q171 81 126 66L136 59L114 64Z"/>
+								<path stroke="#6b4237" stroke-width="5" d="M111 46Q133 21 168 34M139 53Q181 55 199 32M218 40Q233 44 231 61"/>
+								<path stroke="#ffe7af" stroke-width="5" d="M155 80H172"/>
+								<circle cx="164" cy="80" r="3.4" fill="#a92d20"/>
+								<path fill="#492223" d="M164 132Q154 125 143 134Q137 138 134 135Q141 144 164 134Q186 143 193 134Q187 137 181 133Q171 126 164 132"/>
+							</g>
+							<g class="hers">
+								<path fill="url(#hairShade)" d="M102 110Q74 59 116 30Q145 13 164 26Q190 12 221 39Q248 68 227 110L215 81Q176 76 164 45Q153 73 113 81Z"/>
+								<path stroke="#614135" stroke-width="3" d="M153 34Q132 60 103 64M176 36Q192 58 224 65"/>
+								<!-- Gold forehead band, central pendant, sun and crescent. -->
+								<path stroke="#e9981c" stroke-width="7" d="M96 86Q134 83 164 53Q197 82 232 86M164 24V61"/>
+								<path stroke="#fff398" stroke-width="5" stroke-dasharray="1 7" d="M96 86Q134 83 164 53Q197 82 232 86M164 24V61"/>
+								<path stroke="#ffc840" stroke-width="9" stroke-dasharray="1 12" d="M99 88Q136 84 164 57Q195 85 230 88"/>
+								<circle cx="125" cy="49" r="12" fill="#eeac26" stroke="#ffe785" stroke-dasharray="2 4" stroke-width="6"/>
+								<circle cx="125" cy="49" r="6" fill="#b8193b"/>
+								<path fill="#ffe580" stroke="#d5931c" d="M190 41Q201 56 214 42Q208 66 193 58Q186 53 190 41Z"/>
+								<path fill="url(#brass)" stroke="#aa6219" d="M164 44Q190 68 164 79Q138 68 164 44"/>
+								<circle cx="164" cy="65" r="7" fill="#b41842" stroke="#fff1b4" stroke-width="2"/>
+								<circle cx="164" cy="89" r="5.2" fill="#a9032e"/>
+								<use href="#jhumka" x="102" y="126"/><use href="#jhumka" x="227" y="126"/>
+							</g>
+						</g>
+						<g class="wave-arm">
+							<path stroke="var(--seam)" stroke-width="38" d="M82 235L61 180"/>
+							<path stroke="var(--sleeve)" stroke-width="34" d="M82 235L61 180"/>
+							<g class="wave-hand">
+								<use href="#open-palm"/>
+								<g class="hers" stroke="#a63526" stroke-width="2">
+									<circle cx="53" cy="143" r="5"/>
+									<circle cx="53" cy="143" r="9" stroke-width="3" stroke-dasharray="1 5"/>
+								</g>
+							</g>
+							<path fill="var(--sleeve)" stroke="var(--seam)" d="M40 166L70 156L80 180L48 192Z"/>
+							<path stroke="#efab35" stroke-width="6" d="M39 166L70 156M43 178L74 168"/>
+							<path class="hers" stroke="#a51333" stroke-width="5" d="M41 172L72 162M46 185L77 175"/>
+							<path stroke="#fff3af" stroke-width="2" d="M39 165L70 155M43 177L74 167"/>
+						</g>
+						<g class="hello-stars"><use href="#gold-spark" x="67" y="52"/><use href="#gold-spark" transform="translate(26 68) scale(.63)"/></g>
+					</g>
+				</svg>
+			</span>
+		</template>
 		<div id="loading" role="status">
 			<p id="notice">Opening the invitation…</p>
 			<noscript
@@ -1342,9 +1624,9 @@
 					</button>
 					<p class="label">Wedding Invitation</p>
 					<h1>
-						<span data-field="groom"></span>
+						<button type="button" class="name-trigger" data-field="groom"></button>
 						<span class="amp">Weds</span>
-						<span data-field="bride"></span>
+						<button type="button" class="name-trigger" data-field="bride"></button>
 					</h1>
 					<p class="date" data-field="date"></p>
 					<p class="cover-time" data-field="time"></p>
@@ -1397,7 +1679,7 @@
 						</div>
 					</div>
 					<h2 class="couple-names">
-						<span data-field="groom"></span> <em>Weds</em> <span data-field="bride"></span>
+						<button type="button" class="name-trigger" data-field="groom"></button> <em>Weds</em> <button type="button" class="name-trigger" data-field="bride"></button>
 					</h2>
 					<p class="intro">
 						With the blessings of our elders and the grace of
@@ -2078,12 +2360,40 @@
 				paint();
 			}
 
+			function wireGreetings() {
+				const template = $("#greeting-art");
+				const visitors = new Map();
+				document.querySelectorAll(".name-trigger").forEach(button => {
+					const role = button.dataset.field;
+					button.title = "Wave hello to " + button.textContent;
+					button.addEventListener("click", () => {
+						const previous = visitors.get(role);
+						if (previous) {
+							previous.parentElement.classList.remove("waving");
+							previous.remove();
+						}
+						const guest = template.content.firstElementChild.cloneNode(true);
+						guest.classList.add(role);
+						button.classList.add("waving");
+						button.append(guest);
+						visitors.set(role, guest);
+						guest.addEventListener("animationend", event => {
+							if (event.animationName !== "peek-out") return;
+							if (visitors.get(role) !== guest) return;
+							guest.remove();
+							button.classList.remove("waving");
+							visitors.delete(role);
+						});
+					});
+				});
+			}
+
 			function wireScenery(hero) {
 				hero.querySelectorAll(".palm").forEach(wirePalm);
 				const river = hero.querySelector(".river-touch");
 				const lastTap = new Map();
 				hero.addEventListener("click", event => {
-					if (event.target.closest("a, .palm")) return;
+					if (event.target.closest("a, .palm, .name-trigger")) return;
 
 					const target = event.target.closest("button") || event.target;
 					const water = target === river;
@@ -2139,6 +2449,7 @@
 					devotion = $(".devotion");
 				const lamps = [...document.querySelectorAll(".lamp")].map(wireLamp);
 				wireScenery(hero);
+				wireGreetings();
 				const eventDates = [
 					...document.querySelectorAll(".event-date"),
 				];
