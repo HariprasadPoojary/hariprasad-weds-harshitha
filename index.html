@@ -7,21 +7,10 @@
 			content="width=device-width,initial-scale=1,viewport-fit=cover"
 		/>
 		<meta name="theme-color" content="#fff1d7" />
-		<title>
-			Hariprasad &amp; Harshitha | Wedding Invitation · 11 April 2027
-		</title>
-		<meta
-			name="description"
-			content="Join us for Hariprasad and Harshitha’s wedding on Sunday, 11 April 2027 at 11 AM in Moodbidri, Karnataka."
-		/>
-		<meta
-			property="og:title"
-			content="Hariprasad &amp; Harshitha · Wedding Invitation"
-		/>
-		<meta
-			property="og:description"
-			content="11 April 2027 · 11 AM IST · Moodbidri, Karnataka"
-		/>
+		<title>Wedding Invitation</title>
+		<meta name="description" content="With the grace of Lord Shri Krishna, we invite you to celebrate our wedding."/>
+		<meta property="og:title" content="Hariprasad &amp; Harshitha · Wedding Invitation"/>
+		<meta property="og:description" content="Join our families for Mehendi and the wedding. View dates, locations and directions."/>
 		<meta property="og:type" content="website" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -242,9 +231,6 @@
 				font: 500 clamp(40px, 7vw, 74px)/1.15 var(--title);
 				font-variant-numeric: tabular-nums;
 			}
-			.events .pair {
-				margin-top: 42px;
-			}
 			article {
 				display: flex;
 				flex-direction: column;
@@ -382,17 +368,6 @@
 						transparent
 					);
 				}
-				.events .pair {
-					display: flex;
-					flex-direction: column;
-				}
-				.events .pair:before {
-					display: none;
-				}
-				.events article + article {
-					border-top: 1px solid #d7ab67;
-					padding-top: 45px;
-				}
 				body {
 					font-size: 15px;
 				}
@@ -416,6 +391,44 @@
 					scroll-behavior: auto;
 				}
 			}
+			[hidden]{display:none!important}
+			#loading{padding:2rem;background:var(--paper)}
+			#local{display:block;max-width:100%;margin:1rem auto}
+			.hero,.count{overflow:hidden}
+			.count{position:relative;isolation:isolate}
+			.wheel{position:absolute;top:50%;width:clamp(180px,28vw,410px);height:auto;color:#ffcf79;opacity:.19;z-index:-1}
+			.wheel:first-child{left:0;transform:translate(-50%,-50%) rotate(var(--turn,0deg))}
+			.wheel:nth-child(2){right:0;transform:translate(50%,-50%) rotate(calc(-1 * var(--turn,0deg)))}
+			.intro,.blessing{font:italic 500 clamp(26px,3vw,36px)/1.32 var(--title);max-width:720px;margin:18px auto 42px;text-wrap:balance}
+			.intro strong{color:var(--wine);font-weight:inherit}
+			.flute{width:152px;height:94px;margin:auto}
+			.mehendi{margin-top:44px}
+			.mehendi time,.ceremony time{display:block;font-size:clamp(24px,3vw,32px);color:var(--ink);margin:8px auto}
+			.mehendi .btn{margin-top:16px}
+			.events address{margin:12px auto 24px}
+			.ceremony{margin-top:52px}
+			.ceremony .lotus{margin-bottom:18px}
+			.gifts{color:var(--wine);font-weight:600}
+			.blessing{margin-bottom:18px}
+			.signature{margin:25px auto 46px;font:italic 500 clamp(32px,4vw,50px)/1.2 var(--title);color:var(--wine)}
+			footer h2.label{font:600 12px/1.6 "Plus Jakarta Sans",Arial,sans-serif}
+			@media(prefers-reduced-motion:no-preference){
+				.hero picture{transform:translateY(var(--drift,0px))}
+				.petal{position:absolute;pointer-events:none;width:clamp(8px,1vw,15px);height:clamp(13px,1.6vw,23px);border-radius:90% 15% 80% 25%;background:linear-gradient(130deg,#f9bf77,#cf4457);opacity:.72;animation:fall 14s linear infinite}
+				.petal:nth-child(even){background:linear-gradient(130deg,#ffd591,#e5830f)}
+				@keyframes fall{
+					from{transform:translate(0,-5vh) rotate(0deg)}
+					50%{transform:translate(4vw,50vh) rotate(210deg)}
+					to{transform:translate(-1vw,110vh) rotate(480deg)}
+				}
+				.down svg{animation:beckon 2.4s ease-in-out infinite}
+				@keyframes beckon{50%{transform:translateY(4px)}}
+				.flute{transform-origin:70% 85%;transform:rotate(var(--sway,0deg))}
+				.reveal.pending{transform:translateY(28px)}
+				.pair .reveal:nth-child(2){transition-delay:.14s}
+				.timer .changed{animation:flip .38s ease-out}
+				@keyframes flip{from{transform:translateY(-4px);opacity:.6}}
+			}
 		</style>
 	</head>
 	<body>
@@ -430,12 +443,38 @@
 						d="M45 40Q35 30 45 17Q55 30 45 40"
 					/>
 				</symbol>
+				<symbol id="wheel" viewBox="-102 -102 204 204" stroke-width=".7">
+					<circle r="34"/><circle r="39"/><circle r="72"/><circle r="75"/>
+					<g id="ray"><path d="M0 0Q-16-18 0-33Q16-18 0 0M0-39Q-25-53 0-71Q25-53 0-39M0-75Q-20-85 0-100Q20-85 0-75M0-48Q-10-56 0-65Q10-56 0-48"/><circle cy="-86" r="3" fill="currentColor"/></g>
+					<use href="#ray" transform="rotate(22.5)"/>
+					<use href="#ray" transform="rotate(45)"/>
+					<use href="#ray" transform="rotate(67.5)"/>
+					<use href="#ray" transform="rotate(90)"/>
+					<use href="#ray" transform="rotate(112.5)"/>
+					<use href="#ray" transform="rotate(135)"/>
+					<use href="#ray" transform="rotate(157.5)"/>
+					<use href="#ray" transform="rotate(180)"/>
+					<use href="#ray" transform="rotate(202.5)"/>
+					<use href="#ray" transform="rotate(225)"/>
+					<use href="#ray" transform="rotate(247.5)"/>
+					<use href="#ray" transform="rotate(270)"/>
+					<use href="#ray" transform="rotate(292.5)"/>
+					<use href="#ray" transform="rotate(315)"/>
+					<use href="#ray" transform="rotate(337.5)"/>
+				</symbol>
 				<symbol id="cal" viewBox="0 0 24 24">
 					<rect x="3" y="5" width="18" height="16" rx="3" />
 					<path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5" />
 				</symbol>
 			</defs>
 		</svg>
+		<div id="loading" role="status">
+			<p id="notice">Opening the invitation…</p>
+			<noscript>Please enable JavaScript to view this invitation.</noscript>
+			<input id="local" type="file" accept=".json,application/json" aria-label="Select data.json" hidden/>
+			<button class="btn" id="retry" hidden>Try again</button>
+		</div>
+		<div id="invitationPage" hidden>
 		<header class="hero">
 			<picture aria-hidden="true">
 				<source
@@ -455,9 +494,9 @@
 					<use href="#lotus" />
 				</svg>
 				<p class="label">Wedding Invitation</p>
-				<h1>Hariprasad <span class="amp">&amp;</span> Harshitha</h1>
-				<p class="date">Sunday, 11 April 2027</p>
-				<p class="place">Moodbidri, Karnataka</p>
+				<h1><span data-field="groom"></span> <span class="amp">&amp;</span> <span data-field="bride"></span></h1>
+				<p class="date" data-field="date"></p>
+				<p class="place" data-field="place"></p>
 				<a
 					class="down"
 					href="#invitation"
@@ -469,27 +508,40 @@
 		</header>
 		<main>
 			<section id="invitation">
-				<p class="label">Together with our families</p>
-				<h2>We invite you</h2>
-				<p class="intro">
-					Please join us in Moodbidri to celebrate our marriage. It
-					would mean so much to have you with us as we begin our life
-					together.
-				</p>
+				<svg class="flute" viewBox="0 0 160 100" aria-hidden="true">
+					<g transform="rotate(-34 60 50)" stroke="#526e44" stroke-width="1.2">
+						<path fill="#70914e" d="M60 81C56 60 19 22 60 0C101 22 64 60 60 81Z"/>
+						<path d="M60 88V37M55 66Q26 42 35 21M65 66Q94 42 85 21M52 67Q30 51 32 39M68 67Q90 51 88 39"/>
+						<path fill="#e8b352" d="M60 52C24 31 54 8 60 7C66 8 96 31 60 52Z"/>
+						<ellipse cx="60" cy="30" rx="12" ry="14" fill="#177e7e"/>
+						<path fill="#172f58" d="M60 40C42 30 59 16 60 27C62 16 78 30 60 40"/>
+					</g>
+					<g transform="rotate(-12 80 70)" stroke="#98551b">
+						<rect x="11" y="66" width="138" height="9" rx="3" fill="#e4a63b"/>
+						<path d="M16 68h128" stroke="#ffe5a0"/>
+						<path d="M19 66v9m5-9v9m29-9v9m5-9v9m76-9v9m5-9v9" stroke="#892330" stroke-width="3"/>
+						<path d="M76 71h52" stroke-dasharray=".5 9.5" stroke-width="4"/>
+						<path d="M55 75q-3 9-14 11m15-11q2 10 8 13"/>
+						<circle cx="41" cy="86" r="4" fill="#a32c3d"/><circle cx="64" cy="88" r="4" fill="#a32c3d"/>
+					</g>
+				</svg>
+				<h2 class="intro">With the blessings of our elders and the grace of <strong>Lord Shri Krishna</strong>, we joyfully invite you to celebrate the wedding of</h2>
 				<div class="pair">
 					<div>
-						<h3>Hariprasad</h3>
-						<p>Son of Janardhana &amp; Jayanti</p>
-						<small>Sampige, Moodbidri, Karnataka</small>
+						<h3 data-field="groom"></h3>
+						<p>Son of <span data-field="groomParents"></span></p>
+						<small data-field="groomAddress"></small>
 					</div>
 					<div>
-						<h3>Harshitha</h3>
-						<p>Daughter of Kamalaksha &amp; Geeta</p>
-						<small>Beeranthabail, Kasaragod, Kerala</small>
+						<h3 data-field="bride"></h3>
+						<p>Daughter of <span data-field="brideParents"></span></p>
+						<small data-field="brideAddress"></small>
 					</div>
 				</div>
 			</section>
 			<section class="count">
+				<svg class="wheel" aria-hidden="true"><use href="#wheel"/></svg>
+				<svg class="wheel" aria-hidden="true"><use href="#wheel"/></svg>
 				<h2 id="countTitle">Until our wedding</h2>
 				<div class="timer" role="timer" aria-labelledby="countTitle">
 					<div><span>00</span>Days</div>
@@ -501,69 +553,27 @@
 			<section class="events">
 				<p class="label">Save the dates</p>
 				<h2>Our celebrations</h2>
-				<div class="pair">
-					<article>
-						<h3>Engagement</h3>
-						<p class="serif">Sunday, 10 January 2027</p>
-						<p>
-							Muhurtha ·
-							<time datetime="2027-01-10T10:30:00+05:30"
-								>10:30 AM IST</time
-							>
-						</p>
-						<address>
-							Harshitha’s home<br />Beeranthabail, Kasaragod,
-							Kerala
-						</address>
-						<a
-							class="btn"
-							download="Engagement.ics"
-							aria-label="Add engagement to calendar"
-							><svg><use href="#cal" /></svg>Add to calendar</a
-						>
-					</article>
-					<article>
-						<h3>Wedding</h3>
-						<p class="serif">Sunday, 11 April 2027</p>
-						<p>
-							Muhurtha ·
-							<time datetime="2027-04-11T11:00:00+05:30"
-								>11:00 AM IST</time
-							>
-						</p>
-						<address>
-							Bharath Scout and Guides Kannada Bhavana, Moodbidri,
-							Karnataka
-						</address>
-						<a
-							class="btn"
-							download="Wedding.ics"
-							aria-label="Add wedding to calendar"
-							><svg><use href="#cal" /></svg>Add to calendar</a
-						>
-					</article>
+				<div class="mehendi">
+					<h3>Mehendi</h3>
+					<time class="serif" id="mehendiDate"></time>
+					<a class="btn" download="Mehendi.ics" id="mehendiCalendar"><svg><use href="#cal"/></svg>Add to calendar</a>
 				</div>
+				<article class="ceremony">
+					<svg class="lotus" aria-hidden="true"><use href="#lotus"/></svg>
+					<h3>Wedding</h3>
+					<time class="serif" id="weddingDate" data-field="date"></time>
+					<p>Muhurtha · <span data-field="time"></span></p>
+					<address data-field="venue"></address>
+					<a class="btn" download="Wedding.ics" id="weddingCalendar" aria-label="Add wedding to calendar"><svg><use href="#cal"/></svg>Add to calendar</a>
+				</article>
 			</section>
 			<section class="venue">
 				<p class="label">Getting there</p>
 				<h2>Wedding venue</h2>
-				<address>
-					Bharath Scout and Guides Kannada Bhavana,<br />Moodbidri,
-					Karnataka<small>Plus code · 3X9R+G6 Moodbidri</small>
-				</address>
-				<!-- Google Maps: replace the iframe below with the HTML from Share > Embed a map, or paste its exact src URL into src below. -->
-				<iframe
-					title="Wedding venue in Moodbidri"
-					loading="lazy"
-					allowfullscreen
-					referrerpolicy="no-referrer-when-downgrade"
-					src="https://www.google.com/maps?q=3X9R%2BG6%20Moodbidri%2C%20Karnataka&amp;z=17&amp;output=embed"
-				></iframe>
-				<a
-					class="btn"
-					target="_blank"
-					rel="noopener noreferrer"
-					href="https://www.google.com/maps/search/?api=1&amp;query=3X9R%2BG6%20Moodbidri%2C%20Karnataka"
+				<address><span data-field="venue"></span><small data-field="code"></small></address>
+				<!-- Optional: paste the Google Maps “Embed a map” src link into src on this iframe to override the JSON plus code. -->
+				<iframe title="Wedding venue" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+				<a class="btn" target="_blank" rel="noopener noreferrer"
 					><svg viewBox="0 0 24 24">
 						<path
 							d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"
@@ -575,7 +585,10 @@
 		</main>
 		<footer>
 			<svg class="lotus" aria-hidden="true"><use href="#lotus" /></svg>
-			<h2>Share the invitation</h2>
+			<p class="blessing">As we begin our life together, we seek your blessings for a home filled with love, laughter and kindness. We can’t wait to celebrate with you.</p>
+			<p class="gifts">Your blessings are the only gift we ask for.</p>
+			<p class="signature">With love,<br/><span data-field="names"></span></p>
+			<h2 class="label">Share the invitation</h2>
 			<div class="links">
 				<a
 					class="btn"
@@ -616,111 +629,155 @@
 				<path d="M8 5v14M16 5v14" />
 			</svg>
 		</button>
+		</div>
 		<script>
 			"use strict";
 			const $ = (selector) => document.querySelector(selector);
-			const events = [...document.querySelectorAll("article")];
-			const wedding = Date.parse(
-				events[1].querySelector("time").dateTime,
-			);
-			function tick() {
-				const seconds = Math.max(
-					0,
-					Math.ceil((wedding - Date.now()) / 1000),
-				);
-				const parts = [
-					Math.floor(seconds / 86400),
-					Math.floor(seconds / 3600) % 24,
-					Math.floor(seconds / 60) % 60,
-					seconds % 60,
+			const dateFormat = new Intl.DateTimeFormat("en-GB", {
+				weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Kolkata"
+			});
+			function checkDate(value) {
+				const day = new Date(value + "T00:00:00Z");
+				if (day.toISOString().slice(0,10) !== value) throw Error("Invalid date");
+				return dateFormat.format(day);
+			}
+			function calendar(id, summary, address, start, allDay = false) {
+				const stamp = date => date.toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+				const escape = text => text.replace(/[\\;,]/g,"\\$&").replace(/\r?\n/g,"\\n");
+				const lines = [
+					"BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding Invitation//EN",
+					"BEGIN:VEVENT","UID:"+id+"-"+start.slice(0,10)+"@hariprasad-harshitha.local",
+					"DTSTAMP:"+stamp(new Date()),
+					...(allDay ? ["DTSTART;VALUE=DATE:"+start.replace(/-/g,"")]
+						: ["DTSTART:"+stamp(new Date(start)),"DURATION:PT1H"]),
+					"SUMMARY:"+escape(summary),...(address ? ["LOCATION:"+escape(address)] : []),
+					"END:VEVENT","END:VCALENDAR",""
 				];
-				document
-					.querySelectorAll(".timer span")
-					.forEach(
-						(el, i) =>
-							(el.textContent = String(parts[i]).padStart(
-								2,
-								"0",
-							)),
-					);
-				if (seconds) setTimeout(tick, 1000);
-				else {
-					$(".timer").style.display = "none";
-					$("#countTitle").textContent =
-						Date.now() < wedding + 46800000
-							? "Today is our wedding day!"
-							: "Thank you for your blessings";
+				const file = lines.map(line => line.replace(/(.{65})(?=.)/gu,"$1\r\n ")).join("\r\n");
+				const link = $("#"+id+"Calendar");
+				link.href = URL.createObjectURL(new Blob([file],{type:"text/calendar;charset=utf-8"}));
+				link.setAttribute("aria-label","Add "+summary+" to calendar");
+			}
+			function render(data) {
+				const {groom,bride,wedding_date,mehendi_date,wedding_muhurath,wedding_venue:venue,wedding_venue_plus_code:code} = data;
+				for(const value of [venue,code,...[groom,bride].flatMap(p=>[p.name,p.father_name,p.mother_name,p.address])]){
+					if(typeof value !== "string" || !value.trim()) throw Error("Incomplete invitation details");
+				}
+				const date = checkDate(wedding_date);
+				const mehendi = checkDate(mehendi_date);
+				const match = /^(0?[1-9]|1[0-2]):([0-5]\d)\s*(AM|PM)$/i.exec(wedding_muhurath.trim());
+				if(!match) throw Error("Invalid wedding time");
+				const hour = Number(match[1])%12 + (match[3].toUpperCase()==="PM"?12:0);
+				const start = wedding_date+"T"+String(hour).padStart(2,"0")+":"+match[2]+":00+05:30";
+				const names = groom.name+" & "+bride.name;
+				const time = wedding_muhurath+" IST";
+				const fields = {date, time, names, venue, code:"Plus code · "+code, place:venue.split(",").slice(-2).join(",").trim()};
+				for(const role of ["groom","bride"]){
+					const person = data[role];
+					fields[role] = person.name;
+					fields[role+"Parents"] = person.father_name+" & "+person.mother_name;
+					fields[role+"Address"] = person.address;
+				}
+				document.querySelectorAll("[data-field]").forEach(el=>el.textContent=fields[el.dataset.field]);
+				$("#mehendiDate").textContent = mehendi;
+				$("#mehendiDate").dateTime = mehendi_date;
+				$("#weddingDate").dateTime = start;
+				calendar("mehendi",names+" · Mehendi","",mehendi_date,true);
+				calendar("wedding",names+" · Wedding",venue,start);
+
+				document.title = names+" | Wedding Invitation · "+date;
+				const query = encodeURIComponent(code);
+				if(!$(".venue iframe").hasAttribute("src"))
+					$(".venue iframe").src = "https://www.google.com/maps?q="+query+"&z=17&output=embed";
+				$(".venue .btn").href = "https://www.google.com/maps/search/?api=1&query="+query;
+				const url = /^https?:$/.test(location.protocol) ? location.origin+location.pathname : "";
+				const message = encodeURIComponent("Please join us for the wedding of "+names+" on "+date+" at "+time+" at "+venue+".\n"+url);
+				$("#whatsapp").href = "https://wa.me/?text="+message;
+				$("#email").href = "mailto:?subject="+encodeURIComponent(names+" · Wedding Invitation")+"&body="+message;
+
+				const wedding = Date.parse(start);
+				const midnight = Date.parse(wedding_date+"T00:00:00+05:30")+86400000;
+				function tick(){
+					const seconds = Math.max(0, Math.ceil((wedding-Date.now())/1000));
+					const parts = [Math.floor(seconds/86400), Math.floor(seconds/3600)%24, Math.floor(seconds/60)%60, seconds%60];
+					document.querySelectorAll(".timer span").forEach((el,i)=>{
+						const value = String(parts[i]).padStart(2,"0");
+						if(el.textContent!==value){
+							el.textContent=value;
+							el.classList.add("changed");
+							el.onanimationend=()=>el.classList.remove("changed");
+						}
+					});
+					if(seconds) setTimeout(tick,1000);
+					else {
+						$(".timer").style.display="none";
+						$("#countTitle").textContent=Date.now()<midnight?"Today is our wedding day!":"Thank you for your blessings";
+					}
+				}
+				tick();
+				$("#loading").hidden = true;
+				$("#invitationPage").hidden = false;
+				animate();
+			}
+
+			function animate(){
+				if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+				const hero=$(".hero"), count=$(".count"), flute=$(".flute");
+				[4,10,17,23,74,81,88,94].forEach((x,i)=>{
+					const petal=document.createElement("i");
+					petal.className="petal";
+					petal.setAttribute("aria-hidden","true");
+					petal.style.cssText="top:0;left:"+x+"%;animation-delay:-"+(i*5.3)+"s;animation-duration:"+(13+i%4*2)+"s";
+					hero.insertBefore(petal,$(".cover"));
+				});
+				let frame;
+				function draw(){
+					frame=null;
+					const y=hero.getBoundingClientRect().top;
+					const offset=count.getBoundingClientRect().top;
+					const height=innerHeight;
+					hero.style.setProperty("--drift",Math.max(0,-y)*.12+"px");
+					flute.style.setProperty("--sway",Math.min(8,Math.max(-8,(offset/height-1)*12))+"deg");
+					count.style.setProperty("--turn",(1-offset/height)*40+"deg");
+				}
+				draw();
+				addEventListener("scroll",()=>{if(!frame) frame=requestAnimationFrame(draw)},{passive:true});
+				addEventListener("resize",draw);
+				if("IntersectionObserver" in window){
+					const observer=new IntersectionObserver(entries=>{
+						for(const entry of entries) if(entry.isIntersecting){
+							entry.target.classList.remove("pending");
+							observer.unobserve(entry.target);
+						}
+					});
+					document.querySelectorAll("section,footer,.pair>*,.ceremony").forEach(el=>{
+						el.classList.add("reveal","pending");
+						observer.observe(el);
+					});
 				}
 			}
-			tick();
-
-			const url = /^https?:$/.test(location.protocol)
-				? location.origin + location.pathname
-				: "";
-			const message = encodeURIComponent(
-				"Join us for Hariprasad and Harshitha’s wedding on Sunday, 11 April 2027 at 11 AM IST at Bharath Scout and Guides Kannada Bhavana, Moodbidri, Karnataka.\n" +
-					url,
-			);
-			$("#whatsapp").href = "https://wa.me/?text=" + message;
-			$("#email").href =
-				"mailto:?subject=Hariprasad%20%26%20Harshitha%20Wedding%20Invitation&body=" +
-				message;
-
-			const stamp = (date) =>
-				date.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-			events.forEach((article) => {
-				const start = new Date(article.querySelector("time").dateTime);
-				const name = article.querySelector("h3").textContent;
-				const place = article
-					.querySelector("address")
-					.innerText.trim()
-					.replace(/\s+/g, " ")
-					.replace(/,/g, "\\,");
-				const calendar = [
-					"BEGIN:VCALENDAR",
-					"VERSION:2.0",
-					"PRODID:-//Hariprasad and Harshitha//Invitation//EN",
-					"BEGIN:VEVENT",
-					"UID:" +
-						stamp(start) +
-						"-hariprasad-harshitha@wedding.local",
-					"DTSTAMP:" + stamp(new Date()),
-					"DTSTART:" + stamp(start),
-					"DURATION:PT1H",
-					"SUMMARY:Hariprasad & Harshitha - " + name,
-					"LOCATION:" + place,
-					"END:VEVENT",
-					"END:VCALENDAR",
-					"",
-				]
-					.map((line) => line.replace(/(.{68})(?=.)/g, "$1\r\n "))
-					.join("\r\n");
-				article.querySelector("a").href = URL.createObjectURL(
-					new Blob([calendar], {
-						type: "text/calendar;charset=utf-8",
-					}),
-				);
-			});
-
-			if (
-				"IntersectionObserver" in window &&
-				!matchMedia("(prefers-reduced-motion: reduce)").matches
-			) {
-				const observer = new IntersectionObserver(
-					(entries) => {
-						for (const entry of entries)
-							if (entry.isIntersecting) {
-								entry.target.classList.remove("pending");
-								observer.unobserve(entry.target);
-							}
-					},
-					{ rootMargin: "0px 0px 40px" },
-				);
-				document.querySelectorAll("section,footer").forEach((el) => {
-					el.classList.add("reveal", "pending");
-					observer.observe(el);
-				});
+			async function loadInvitation(file){
+				try{
+					if(file) return render(JSON.parse((await file.text()).replace(/^\uFEFF/,"")));
+					const response=await fetch("./data.json",{cache:"no-store"});
+					if(!response.ok) throw Error("data.json "+response.status);
+					render(await response.json());
+				}catch(error){
+					console.error(error);
+					$("#notice").textContent=file?"Please check the details in data.json and select it again.":"We couldn’t load the invitation. Please refresh or try again later.";
+					$("#retry").hidden=!!file;
+				}
 			}
+			if(location.protocol==="file:"){
+				$("#notice").textContent="Select data.json from the invitation folder to preview the page.";
+				$("#local").hidden=false;
+				$("#local").onchange=event=>{
+					const file=event.target.files[0];
+					if(file) loadInvitation(file);
+					event.target.value="";
+				};
+			}else loadInvitation();
+			$("#retry").onclick=()=>location.reload();
 
 			// Place song.mp3 next to index.html to replace the built-in melody.
 			const player = new Audio();
