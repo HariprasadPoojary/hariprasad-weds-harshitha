@@ -2333,11 +2333,12 @@
 
 			// Place song.mp3 next to index.html to replace the built-in melody.
 			const player = new Audio();
+			player.preload = "auto";
+			player.autoplay = true;
 			player.loop = true;
 			player.volume = 0.48;
 			const music = $("#music");
-			let wanted = true,
-				fallback = false;
+			let wanted = true;
 			function status(playing) {
 				music.setAttribute("aria-pressed", String(playing));
 				music.title = playing ? "Pause music" : "Play music";
@@ -2444,31 +2445,42 @@
 				);
 			}
 			function play() {
-				if (wanted)
-					player.play().catch(() => {
-						if (player.paused) status(false);
-					});
+				if (!wanted || !player.paused) return;
+				player.play().catch(error => {
+					if (!player.paused || error.name === "AbortError") return;
+					status(false);
+					if (wanted && error.name === "NotAllowedError") {
+						music.title = "Tap for music";
+						music.setAttribute("aria-label", music.title);
+					}
+				});
 			}
-			player.addEventListener("error", () => {
-				if (fallback) return;
-				fallback = true;
-				player.src = melody();
-				play();
-			});
 			player.onplaying = () => status(true);
 			player.onpause = () => status(false);
 			music.onclick = () => {
 				wanted = player.paused;
+				player.autoplay = wanted;
 				if (wanted) play();
 				else player.pause();
 			};
+			// If audible autoplay was denied, retry inside a trusted user gesture.
+			// Skip the music control so its click cannot immediately undo playback.
 			function unlock(event) {
-				if (!music.contains(event.target) && wanted && player.paused)
-					play();
+				if (!music.contains(event.target)) play();
 			}
-			document.addEventListener("click", unlock);
-			document.addEventListener("keydown", unlock);
-			player.src = "song.mp3";
+			for (const type of ["pointerdown", "pointerup", "touchend", "keydown", "click"]) {
+				document.addEventListener(type, unlock, {capture: true, passive: true});
+			}
+
+			// Always load the couple's song first, even if autoplay needs a tap.
+			// Only an actual media failure should select the built-in tune.
+			player.onerror = () => {
+				player.onerror = null;
+				console.warn("Could not play song.mp3. Using the built-in melody.", player.error);
+				player.src = melody();
+				play();
+			};
+			player.src = "./song.mp3";
 			play();
 		</script>
 	</body>
