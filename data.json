@@ -1,0 +1,19 @@
+{
+	"wedding_date": "2027-04-11",
+	"wedding_muhurath": "11:00 AM",
+	"wedding_venue": "Bharath Scout and Guides Kannada Bhavana, Moodbidri, Karnataka",
+	"wedding_venue_plus_code": "3X9R+G6 Moodbidri, Karnataka",
+	"mehendi_date": "2027-04-09",
+	"groom": {
+		"name": "Hariprasad",
+		"father_name": "Janardhana",
+		"mother_name": "Jayanti",
+		"address": "Sampige, Moodbidri, Karnataka"
+	},
+	"bride": {
+		"name": "Harshitha",
+		"father_name": "Kamalaksha",
+		"mother_name": "Geeta",
+		"address": "Beeranthabail, Kasaragod, Kerala"
+	}
+}
