@@ -1205,6 +1205,41 @@
 			}
 			#invitation .pair .label { font: 600 12px/1.6 "Plus Jakarta Sans", Arial, sans-serif }
 			.devotion-track { margin-bottom: clamp(38px, 5vw, 56px) }
+			/* Each chain pivots at a fixed point on the painted garland. */
+			.bell-mount {
+				position: absolute;
+				pointer-events: none;
+			}
+			.bell-mount.swinging { z-index: 1 }
+			.bell-mount canvas, .bell {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+			}
+			.bell-mount canvas { visibility: hidden; pointer-events: none }
+			.bell-mount.swinging canvas { visibility: visible }
+			.bell {
+				background: none;
+				padding: 0;
+				border: 0;
+				transform-origin: 50% 0;
+				pointer-events: auto;
+				touch-action: pan-y pinch-zoom;
+				user-select: none;
+				cursor: grab;
+			}
+			.bell:active { cursor: grabbing }
+			.bell::before {
+				content: "";
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				width: min(6.6vw, 44px);
+				height: max(100%, 44px);
+			}
+			.bell:focus-visible { border-radius: 40%; outline-offset: 2px }
 			/* The foreground palms share the same coordinate system as the painting. */
 			.cover { pointer-events: none }
 			.cover button, .cover a { pointer-events: auto }
@@ -2562,12 +2597,206 @@
 				welcome();
 			}
 
+			// Slightly detuned modes beat together as the brighter overtones fade.
+			let bellAudio;
+			function ringBell(pitch, strength = 1) {
+				const Audio = window.AudioContext || window.webkitAudioContext;
+				if (!Audio) return;
+				bellAudio ??= new Audio();
+				if (bellAudio.state !== "running") bellAudio.resume().catch(() => {});
+				const now = bellAudio.currentTime;
+				for (const [ratio, level, decay] of [
+					[.5, .03, 1.7], [1, .105, 2.8], [1.004, .045, 2.1],
+					[1.2, .032, 1.6], [1.51, .038, 1.2], [2.03, .05, .86],
+					[2.74, .024, .45], [4.16, .018, .17], [6.3, .012, .06]
+				]) {
+					const mode = bellAudio.createOscillator();
+					const gain = bellAudio.createGain();
+					mode.frequency.value = pitch * ratio;
+					gain.gain.setValueAtTime(0, now);
+					gain.gain.linearRampToValueAtTime(level * strength, now + .004);
+					gain.gain.exponentialRampToValueAtTime(.00001, now + decay);
+					mode.connect(gain).connect(bellAudio.destination);
+					mode.start(now);
+					mode.stop(now + decay);
+				}
+			}
+
+			function wireBell(button, pitch, direction) {
+				const mount = button.parentElement;
+				const speed = pitch > 800 ? 11 : 9;
+				let angle = 0, velocity = 0, last = 0, frame = 0;
+				let pointer = null, startX, startAngle, length, dragging = false;
+				let lastStrike, strikeAngle;
+				function swing(now) {
+					const dt = Math.min(.032, (now - last) / 1000);
+					last = now;
+					if (!dragging) {
+						velocity -= (speed * speed * Math.sin(angle) + 4.6 * velocity) * dt;
+						angle += velocity * dt;
+					}
+					if (!dragging && Math.abs(angle) < .004 && Math.abs(velocity) < .04) {
+						angle = velocity = frame = 0;
+						button.style.transform = "";
+						mount.classList.remove("swinging");
+						return;
+					}
+					button.style.transform = "rotate(" + angle + "rad)";
+					frame = dragging ? 0 : requestAnimationFrame(swing);
+				}
+				function wake() {
+					if (frame) return;
+					mount.classList.add("swinging");
+					last = performance.now();
+					frame = requestAnimationFrame(swing);
+				}
+				function strike() {
+					velocity = direction * speed * .43;
+					strikeAngle = angle;
+					lastStrike = performance.now();
+					wake();
+					ringBell(pitch);
+				}
+				button.addEventListener("pointerdown", event => {
+					if (pointer !== null || event.button !== 0) return;
+					pointer = event.pointerId;
+					button.setPointerCapture(pointer);
+					startX = event.clientX;
+					startAngle = angle;
+					length = mount.getBoundingClientRect().height * .78;
+					strike();
+				});
+				button.addEventListener("pointermove", event => {
+					if (pointer !== event.pointerId) return;
+					const dx = event.clientX - startX;
+					if (!dragging && Math.abs(dx) < 4) return;
+					dragging = true;
+					angle = Math.max(-.46, Math.min(.46, startAngle - dx / length));
+					velocity = 0;
+					wake();
+					// A deliberate change of swing rings again, without buzzing on every pixel.
+					if (Math.abs(angle - strikeAngle) > .19 && performance.now() - lastStrike > 160) {
+						strikeAngle = angle;
+						lastStrike = performance.now();
+						ringBell(pitch, .66);
+					}
+				});
+				function release(event) {
+					if (pointer !== event.pointerId) return;
+					pointer = null;
+					dragging = false;
+					wake();
+					// Some touch browsers only unlock Web Audio on release.
+					if (bellAudio?.state === "suspended") bellAudio.resume().catch(() => {});
+				}
+				for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+					button.addEventListener(type, release);
+				}
+				button.addEventListener("click", event => {
+					if (event.detail === 0) strike();
+					else if (bellAudio?.state === "suspended") bellAudio.resume().catch(() => {});
+				});
+			}
+
+			// Separate the painted bells from their paper as the picture source changes.
+			function wireBells(coast) {
+				const picture = coast.querySelector("img");
+				// Pivot, half width, bottom and silhouette in each painting's pixel coordinates.
+				// The right-hand outlines are measured from the last 385 pixels.
+				const portrait = [
+					[111, 76, 34, 200, "M106 76H115V114Q122 120 118 127Q132 132 129 145L133 164Q142 171 143 178Q142 183 118 184Q120 192 111 198Q101 192 104 184Q80 183 79 178Q78 172 89 164L93 145Q89 132 104 127Q99 120 106 114Z"],
+					[169, 92, 23, 188, "M166 92H172V130Q177 133 174 139Q182 141 181 153L184 165Q191 169 189 174L173 177Q175 181 169 186Q162 181 164 177L148 174Q146 169 153 165L157 153Q154 142 164 139Q160 133 166 130Z"],
+					[216, 91, 23, 175, "M212 91H219V115Q224 119 221 125Q230 129 228 138L231 151Q238 156 236 159L220 162Q222 167 216 172Q209 168 211 162L195 159Q193 155 200 151L203 138Q202 128 211 125Q207 119 212 115Z"],
+					[276, 64, 35, 212, "M272 109H280V125Q288 130 283 139Q298 144 295 158L300 177Q310 184 308 191Q301 195 282 195Q285 202 276 210Q266 204 269 196Q246 194 243 190Q242 185 253 177L257 158Q253 143 269 139Q264 131 272 125Z", 109],
+				];
+				const landscape = [
+					[140, 91, 43, 230, "M135 91H145V126Q154 130 148 143Q168 148 164 165L169 188Q181 197 180 205Q174 211 147 212Q151 220 140 228Q129 220 132 212Q104 211 100 205Q99 197 111 188L116 165Q112 148 132 143Q126 130 135 126Z"],
+					[213, 100, 30, 222, "M209 100H217V148Q224 152 220 161Q231 165 229 177L234 193Q242 199 240 204L218 209Q221 214 213 220Q205 216 207 209L186 205Q183 200 192 193L197 177Q194 165 206 161Q202 152 209 148Z"],
+					[168, 96, 30, 202, "M164 96H172V127Q179 131 175 139Q187 142 184 155L189 173Q197 179 196 185L174 189Q176 195 168 200Q160 195 162 189L140 185Q139 179 147 173L152 155Q149 142 161 139Q157 131 164 127Z"],
+					[249, 52, 44, 249, "M244 121H253V141Q264 147 257 159Q276 165 273 182L279 206Q292 215 289 225Q282 230 256 231Q260 239 249 247Q237 240 241 231Q214 230 208 225Q205 216 219 206L224 182Q221 165 240 159Q234 147 244 141Z", 121],
+				];
+				const mounts = ["large left", "small left", "small right", "large right"].map((name, i) => {
+					const mount = document.createElement("div");
+					mount.className = "bell-mount";
+					mount.hidden = true;
+					const button = document.createElement("button");
+					button.className = "bell";
+					button.type = "button";
+					button.title = "Tap or drag to ring";
+					button.setAttribute("aria-label", "Ring the " + name + " bell");
+					const paper = document.createElement("canvas");
+					const brass = document.createElement("canvas");
+					button.append(brass);
+					mount.append(paper, button);
+					coast.append(mount);
+					wireBell(button, [587.33, 880, 987.77, 659.26][i], i === 0 || i === 2 ? 1 : -1);
+					return {mount, paper, brass};
+				});
+				function place() {
+					const {naturalWidth: w, naturalHeight: h} = picture;
+					const layout = w === 864 ? portrait : landscape;
+					layout.forEach(([x, y, radius, bottom, outline, leafTip], i) => {
+						const {mount, paper, brass} = mounts[i];
+						const left = x - radius + (i < 2 ? 0 : w - 385);
+						const shape = new Path2D(outline);
+						for (const canvas of [paper, brass]) {
+							canvas.width = 2 * radius;
+							canvas.height = bottom - y;
+							const ctx = canvas.getContext("2d");
+							ctx.translate(radius - x, -y);
+							// A slightly wider mask covers the painted edges with blank parchment.
+							ctx.fill(shape);
+							if (canvas === paper) {
+								ctx.filter = "blur(2px)";
+								ctx.lineWidth = 7;
+								ctx.stroke(shape);
+								ctx.filter = "none";
+							}
+							ctx.globalCompositeOperation = "source-in";
+							ctx.drawImage(picture, left, y + (canvas === paper ? 185 : 0),
+								canvas.width, canvas.height, x - radius, y, canvas.width, canvas.height);
+						}
+						// The long right chain crosses a leaf. Extend its veins behind the links.
+						if (leafTip) {
+							const ground = paper.getContext("2d");
+							const links = brass.getContext("2d");
+							ground.globalCompositeOperation = links.globalCompositeOperation = "source-over";
+							const height = leafTip - y;
+							ground.beginPath();
+							ground.moveTo(x - 5, y);
+							ground.lineTo(x + 5, y);
+							ground.lineTo(x + 5, leafTip - 4);
+							ground.lineTo(x, leafTip + 5);
+							ground.lineTo(x - 5, leafTip - 4);
+							ground.clip();
+							ground.drawImage(picture, left + radius + 5, y, 5, height - 6, x - 5, y, 10, height + 5);
+							const step = height / 5;
+							for (let n = 0; n < 5; n++) {
+								links.beginPath();
+								links.ellipse(x, y + step * (n + .5), n % 2 ? 1 : 2.6, step * .55, 0, 0, Math.PI * 2);
+								links.strokeStyle = "#65370c";
+								links.lineWidth = 2.6;
+								links.stroke();
+								links.strokeStyle = "#e19736";
+								links.lineWidth = 1;
+								links.stroke();
+							}
+						}
+						mount.style.cssText = `left:${100*left/w}%;top:${100*y/h}%;width:${200*radius/w}%;height:${100*(bottom-y)/h}%`;
+						mount.hidden = false;
+					});
+				}
+				picture.addEventListener("load", place);
+				if (picture.complete && picture.naturalWidth) place();
+			}
+
 			function wireScenery(hero) {
+				wireBells(hero.querySelector(".coast"));
 				hero.querySelectorAll(".palm").forEach(wirePalm);
 				const river = hero.querySelector(".river-touch");
 				const lastTap = new Map();
 				hero.addEventListener("click", event => {
-					if (event.target.closest("a, .palm, .name-trigger")) return;
+					if (event.target.closest("a, .palm, .bell, .name-trigger")) return;
 
 					const target = event.target.closest("button") || event.target;
 					const water = target === river;
