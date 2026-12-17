@@ -392,6 +392,137 @@
 				padding: 2rem;
 				background: var(--paper);
 			}
+			/* A closed scroll covers the page until the invitation data is ready. */
+			html.unsealing { overflow: hidden }
+			.letter { display: none }
+			#loading.busy {
+				position: fixed;
+				inset: 0;
+				z-index: 20;
+				overflow: hidden;
+				background: transparent;
+				padding: 0;
+				color: #ffebbe;
+			}
+			.busy .letter {
+				display: block;
+				font-size: clamp(18px, 4.6vw, 28px);
+				--roll-width: min(76vw, 660px);
+				--gilt: linear-gradient(#834213, #ecb250 18%, #fff3b3 35%, #d9972f 62%, #87410f 88%, #dc9d38);
+			}
+			.busy #notice {
+				position: absolute;
+				left: 0;
+				width: 100%;
+				top: calc(50% + clamp(88px, 18vh, 165px));
+				font: italic 500 clamp(21px, 4.8vw, 29px)/1.3 var(--title);
+				transition: opacity .25s;
+			}
+			.scroll-half {
+				position: absolute;
+				inset: 0 0 auto;
+				height: calc(50% + 1px);
+				background: radial-gradient(ellipse at 50% 100%, #a23938, #761927 62%, #500f1e);
+			}
+			.scroll-half.lower {
+				inset: auto 0 0;
+				transform: rotate(180deg);
+			}
+			.scroll-cloth {
+				position: absolute;
+				inset: 0;
+				overflow: hidden;
+			}
+			.scroll-cloth::before {
+				content: "";
+				position: absolute;
+				inset: 16px 16px 0;
+				border: 1px solid #efc27299;
+				border-bottom: 0;
+				border-radius: 38px 38px 0 0;
+				outline: 1px solid #dfac5e42;
+				outline-offset: 5px;
+			}
+			.scroll-cloth svg {
+				position: absolute;
+				width: min(110vw, 78vh, 860px);
+				aspect-ratio: 1;
+				height: auto;
+				left: 50%;
+				top: 100%;
+				transform: translate(-50%,-50%);
+				opacity: .24;
+				color: #ffda85;
+			}
+			.scroll-roll {
+				position: absolute;
+				bottom: 0;
+				left: 50%;
+				width: var(--roll-width);
+				height: 2.55em;
+				transform: translateX(-50%);
+				background:
+					linear-gradient(90deg, transparent 47%, #ae7629 47% 47.5%, #a3272d 47.5% 52.5%, #ae7629 52.5% 53%, transparent 53%),
+					linear-gradient(#8a4818, #e6b260 32%, #ac622b 36%, #f3d89d 58%, #fff1ce);
+				border-inline: 4px double #c5872b;
+			}
+			.scroll-roll::before {
+				content: "";
+				position: absolute;
+				inset: 0 -.36em auto;
+				height: .98em;
+				border-radius: .2em;
+				background:
+					linear-gradient(90deg, #b6731c 1%,transparent 1.5% 2%,#ac6721 2.4%,transparent 2.8% 97.2%,#ac6721 97.6%,transparent 98% 98.5%,#b6731c 99%),
+					linear-gradient(#bd7a38, #f5db9c 17%, #fff7d9 37%, #f4ce80 66%, #a4501f 94%, #ebc57f);
+				box-shadow: 0 4px 7px #3d0c124d, 0 -2px 6px #39081140;
+			}
+			.scroll-roll i {
+				position: absolute;
+				top: -.15em;
+				left: -1.46em;
+				width: 1.25em;
+				height: 1.28em;
+				background: var(--gilt);
+				clip-path: polygon(0 50%,22% 20%,52% 29%,58% 6%,82% 0,100% 13%,100% 87%,82% 100%,58% 94%,52% 71%,22% 80%);
+			}
+			.scroll-roll i:last-child { left: auto; right: -1.46em; transform: scaleX(-1) }
+			.letter-seal {
+				position: absolute;
+				inset: 50% auto auto 50%;
+				translate: -50% -50%;
+				width: 3.82em;
+				aspect-ratio: 1;
+				display: grid;
+				place-items: center;
+				color: #ffe59b;
+				border-radius: 50%;
+				border: .18em double #f8ce77;
+				background: radial-gradient(ellipse at 32% 25%, #bc3c35, #79101e 74%);
+				box-shadow: inset 0 0 0 .13em #710f1a, inset 0 0 0 .17em #d89848, 0 4px 9px #51111866;
+			}
+			.letter-seal svg {
+				width: 70%;
+				height: auto;
+				animation: seal-pulse 1.6s ease-in-out infinite;
+			}
+			@keyframes seal-pulse {
+				50% { transform: scale(1.08); color: #fff6cc }
+			}
+			.opening #notice { opacity: 0 }
+			.opening .letter-seal { animation: unseal .45s ease-in both }
+			.opening .scroll-roll { animation: widen .55s .14s cubic-bezier(.5,0,.2,1) both }
+			.opening .scroll-half { animation: unfurl 1.35s .54s cubic-bezier(.44,.03,.22,1) both }
+			.opening .lower { animation-name: unfurl-lower }
+			@keyframes unseal {
+				38% { transform:scale(1.12) }
+				to { opacity:0; transform:scale(.55) rotate(-18deg) }
+			}
+			@keyframes widen {
+				to { width: 104vw; height:.98em; border-color:transparent }
+			}
+			@keyframes unfurl { to { transform:translateY(calc(-100% - 2em)) } }
+			@keyframes unfurl-lower { to { transform:translateY(calc(100% + 2em)) rotate(180deg) } }
 			#local {
 				display: block;
 				max-width: 100%;
@@ -1209,6 +1340,10 @@
 			.cover:has(.waving[data-field="groom"]) .scatter-lotus,
 			.cover:has(.waving[data-field="bride"]) .amp { opacity:0; pointer-events:none }
 			.cover h1:has(.waving[data-field="bride"]) [data-field="groom"] { translate: 0 -.68em }
+			@media (min-aspect-ratio: 3/2) {
+				.cover h1 .greeting { max-width: 12.4cqh }
+				.cover h1:has(.waving[data-field="bride"]) [data-field="groom"] { translate: 0 -.43em }
+			}
 			.groom .hers, .bride .his { display:none }
 			.visitor {
 				width:100%;
@@ -1552,6 +1687,17 @@
 			</span>
 		</template>
 		<div id="loading" role="status">
+			<div class="letter" aria-hidden="true">
+				<div class="scroll-half">
+					<div class="scroll-cloth"><svg><use href="#wheel"/></svg></div>
+					<div class="scroll-roll"><i></i><i></i></div>
+				</div>
+				<div class="scroll-half lower">
+					<div class="scroll-cloth"><svg><use href="#wheel"/></svg></div>
+					<div class="scroll-roll"><i></i><i></i></div>
+				</div>
+				<div class="letter-seal"><svg><use href="#lotus"/></svg></div>
+			</div>
 			<p id="notice">Opening the invitation…</p>
 			<noscript
 				>Please enable JavaScript to view this invitation.</noscript
@@ -2043,9 +2189,10 @@
 					}
 				}
 				tick();
-				$("#loading").hidden = true;
-				$("#invitationPage").hidden = false;
+				const welcome = wireGreetings();
+				const opening = openLetter(welcome);
 				animate();
+				return opening;
 			}
 
 			// Distances are in bowl widths (about 18 cm), time in seconds.
@@ -2363,29 +2510,56 @@
 			function wireGreetings() {
 				const template = $("#greeting-art");
 				const visitors = new Map();
-				document.querySelectorAll(".name-trigger").forEach(button => {
+				function wave(button) {
 					const role = button.dataset.field;
-					button.title = "Wave hello to " + button.textContent;
-					button.addEventListener("click", () => {
-						const previous = visitors.get(role);
-						if (previous) {
-							previous.parentElement.classList.remove("waving");
-							previous.remove();
-						}
-						const guest = template.content.firstElementChild.cloneNode(true);
-						guest.classList.add(role);
-						button.classList.add("waving");
-						button.append(guest);
-						visitors.set(role, guest);
-						guest.addEventListener("animationend", event => {
-							if (event.animationName !== "peek-out") return;
-							if (visitors.get(role) !== guest) return;
-							guest.remove();
-							button.classList.remove("waving");
-							visitors.delete(role);
-						});
+					const previous = visitors.get(role);
+					if (previous) {
+						previous.parentElement.classList.remove("waving");
+						previous.remove();
+					}
+					const guest = template.content.firstElementChild.cloneNode(true);
+					guest.classList.add(role);
+					button.classList.add("waving");
+					button.append(guest);
+					visitors.set(role, guest);
+					guest.addEventListener("animationend", event => {
+						if (event.animationName !== "peek-out" || visitors.get(role) !== guest) return;
+						guest.remove();
+						button.classList.remove("waving");
+						visitors.delete(role);
 					});
+				}
+				document.querySelectorAll(".name-trigger").forEach(button => {
+					button.title = "Wave hello to " + button.textContent;
+					button.addEventListener("click", () => wave(button));
 				});
+				return () => document.querySelectorAll(".cover .name-trigger").forEach(wave);
+			}
+
+			// Unroll over the rendered page. The welcome wave never simulates a click.
+			async function openLetter(welcome) {
+				const loader = $("#loading");
+				const invitation = $("#invitationPage");
+				invitation.inert = true;
+				invitation.hidden = false;
+				const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+				const picture = $(".coast img");
+				const artwork = picture.decode ? picture.decode().catch(() => {}) : Promise.resolve();
+				await Promise.all([wait(500), Promise.race([artwork, wait(1500)])]);
+				loader.classList.add("opening");
+				// A fallback avoids trapping guests if a browser suppresses CSS animations.
+				await Promise.race([
+					new Promise(resolve => {
+						loader.addEventListener("animationend", event => {
+							if (event.animationName === "unfurl") resolve();
+						});
+					}),
+					wait(2200)
+				]);
+				loader.hidden = true;
+				document.documentElement.classList.remove("unsealing");
+				invitation.inert = false;
+				welcome();
 			}
 
 			function wireScenery(hero) {
@@ -2449,7 +2623,6 @@
 					devotion = $(".devotion");
 				const lamps = [...document.querySelectorAll(".lamp")].map(wireLamp);
 				wireScenery(hero);
-				wireGreetings();
 				const eventDates = [
 					...document.querySelectorAll(".event-date"),
 				];
@@ -2609,9 +2782,14 @@
 				}
 			}
 			async function loadInvitation(file) {
+				const loader = $("#loading");
+				loader.classList.add("busy");
+				document.documentElement.classList.add("unsealing");
+				$("#local").hidden = true;
+				$("#notice").textContent = "Opening the invitation…";
 				try {
 					if (file)
-						return render(
+						return await render(
 							JSON.parse(
 								(await file.text()).replace(/^\uFEFF/, ""),
 							),
@@ -2621,9 +2799,12 @@
 					});
 					if (!response.ok)
 						throw Error("data.json " + response.status);
-					render(await response.json());
+					await render(await response.json());
 				} catch (error) {
 					console.error(error);
+					loader.classList.remove("busy", "opening");
+					document.documentElement.classList.remove("unsealing");
+					$("#local").hidden = !file;
 					$("#notice").textContent = file
 						? "Please check the details in data.json and select it again."
 						: "We couldn’t load the invitation. Please refresh or try again later.";
