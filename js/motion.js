@@ -163,7 +163,7 @@ function animate() {
 		lamp = $(".lamp"),
 		track = $(".devotion-track"),
 		families = $("#invitation .pair"),
-		names = $(".couple-names");
+		divider = $(".family-divider");
 	const clamp = (x) => Math.max(0, Math.min(1, x));
 	let frame;
 	function draw() {
@@ -177,9 +177,8 @@ function animate() {
 			lamp.offsetTop -
 			invitation.getBoundingClientRect().top;
 		const lampWidth = lamp.getBoundingClientRect().width;
-		const pairTop = families.getBoundingClientRect().top;
-		const nameArea = names.getBoundingClientRect();
-		protectNames?.(nameArea);
+		const dividerTop = divider.getBoundingClientRect().top;
+		protectNames?.(families.getBoundingClientRect());
 		const offset = count.getBoundingClientRect().top;
 		const dates = eventDates.map((el) => el.getBoundingClientRect().top);
 
@@ -210,14 +209,9 @@ function animate() {
 		devotion.style.setProperty("--halo", 0.6 + 0.4 * arrival);
 		devotion.style.setProperty("--size", 0.5 + 0.54 * arrival);
 		devotion.style.setProperty("--lift", (1 - arrival) * 24 + "px");
-		names.style.setProperty(
+		divider.style.setProperty(
 			"--underline",
-			smooth(clamp((height - nameArea.top) / (height * 0.3))),
-		);
-		const meet = smooth(clamp((height - pairTop) / (height * 0.32)));
-		families.style.setProperty(
-			"--slide",
-			(meet - 1) * Math.min(180, innerWidth * 0.32) + "px",
+			smooth(clamp((height - dividerTop) / (height * 0.2))),
 		);
 		eventDates.forEach((date, i) => {
 			const shown = smooth(clamp((height - dates[i]) / (height * 0.37)));
