@@ -149,7 +149,11 @@
 			}
 			.invocation {
 				color: #8a4219;
-				font: 600 clamp(15px, 2.2vw, 23px)/1.65 "Noto Serif Kannada", "Kannada Sangam MN", Tunga, serif;
+				font:
+					600 clamp(15px, 2.2vw, 23px)/1.65 "Noto Serif Kannada",
+					"Kannada Sangam MN",
+					Tunga,
+					serif;
 			}
 			.cover .invocation {
 				font-size: clamp(13px, min(4vw, 2.35cqh), 23px);
@@ -284,7 +288,11 @@
 			}
 			.timer span {
 				display: block;
-				font: 500 clamp(34px, 10vw, 68px)/1.15 "Segoe UI", Roboto, Arial, sans-serif;
+				font:
+					500 clamp(34px, 10vw, 68px)/1.15 "Segoe UI",
+					Roboto,
+					Arial,
+					sans-serif;
 				font-variant-numeric: lining-nums tabular-nums;
 				letter-spacing: -0.025em;
 				margin-bottom: 0.16em;
@@ -4447,7 +4455,11 @@
 				const drawRing = petalRing($("#petal-ring"), flowers, cursor);
 				const limit = (value) => Math.max(0, Math.min(1, value));
 				let width, height, scale, last, frame, nameArea;
-				let time = 0, previousScroll = scrollY;
+				let time = 0,
+					easedScroll = scrollY;
+				let mouseActive = false,
+					shiftX = 0,
+					shiftY = 0;
 
 				function resize() {
 					const w = Math.max(1, canvas.clientWidth);
@@ -4491,12 +4503,18 @@
 				function point(event) {
 					const touch = event.pointerType === "touch";
 					if (touch && event.type !== "pointerup") return;
-					if (event.type === "pointermove" &&
-						event.clientX === cursor.x && event.clientY === cursor.y) return;
+					if (
+						event.type === "pointermove" &&
+						event.clientX === cursor.x &&
+						event.clientY === cursor.y
+					)
+						return;
 					cursor.x = event.clientX;
 					cursor.y = event.clientY;
+					mouseActive = event.pointerType === "mouse";
 					cursor.until = performance.now() + (touch ? 900 : 1800);
 				}
+				addEventListener("pointerdown", point, { passive: true });
 				addEventListener("pointermove", point, { passive: true });
 				addEventListener("pointerup", point, { passive: true });
 				document.documentElement.addEventListener(
@@ -4530,23 +4548,30 @@
 					last = now;
 					time += dt;
 					const ease = 1 - Math.exp(-7 * dt);
-					// Use this frame's signed movement only. Cap large jumps without
-					// carrying any unconsumed distance over to the next frame.
-					const delta = scrollY - previousScroll;
-					previousScroll = scrollY;
-					const travel = Math.sign(delta) * Math.min(Math.abs(delta), 1200 * dt);
+					// Ease toward the page position so even a fast flick travels its full distance.
+					const travel = (scrollY - easedScroll) * ease;
+					easedScroll += travel;
 					cursor.power +=
 						((now < cursor.until ? 1 : 0) - cursor.power) * ease;
+					// Only the mouse tilts the whole field. A tap affects nearby petals.
+					const tilt = mouseActive ? cursor.power : 0;
+					shiftX += ((cursor.x / width - 0.5) * tilt - shiftX) * ease;
+					shiftY +=
+						((cursor.y / height - 0.5) * tilt - shiftY) * ease;
 					const reach = Math.max(155, Math.min(270, width * 0.25));
 					drawRing(time, dt, travel);
 					ctx.clearRect(0, 0, width, height);
 					for (const p of petals) {
 						const d = p.depth;
 						const sway = p.phase + time * (0.45 + 0.48 * d);
-						p.v += ((14 + 28 * d) * dt - travel * (0.09 + 0.38 * d)) / (height + 60);
+						p.v +=
+							((14 + 28 * d) * dt - travel * (0.09 + 0.38 * d)) /
+							(height + 60);
 						p.v -= Math.floor(p.v);
-						const x = p.u * width + Math.sin(sway) * 0.48 * (20 + 54 * d);
-						const y = p.v * (height + 60) - 30;
+						const x =
+							p.u * width +
+							(Math.sin(sway) * 0.48 - shiftX) * (20 + 54 * d);
+						const y = p.v * (height + 60) - 30 - shiftY * 60 * d;
 						const dx = cursor.x - x,
 							dy = cursor.y - y;
 						const pull =
@@ -4607,7 +4632,7 @@
 					cancelAnimationFrame(frame);
 					if (document.hidden) return;
 					last = performance.now();
-					previousScroll = scrollY;
+					easedScroll = scrollY;
 					frame = requestAnimationFrame(draw);
 				}
 				document.addEventListener("visibilitychange", resume);
