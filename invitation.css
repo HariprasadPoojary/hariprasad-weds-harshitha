@@ -78,8 +78,12 @@ picture img {
 }
 .cover {
 	position: absolute;
-	top: 44%;
-	transform: translateY(-50%);
+	--cover-center: 44cqh;
+	--invocation-size: clamp(13px, min(4vw, 2.35cqh), 23px);
+	--greeting-lift: calc(1.5 * var(--invocation-size));
+	/* Keep the full greeting above the names with 8px of headroom. */
+	top: 0;
+	transform: translateY(max(8px + var(--greeting-lift), var(--cover-center) - 50%));
 	width: 100%;
 	font-size: min(1.15vw, 1.94cqh);
 }
@@ -92,12 +96,12 @@ picture img {
 		serif;
 }
 .cover .invocation {
-	font-size: clamp(13px, min(4vw, 2.35cqh), 23px);
+	font-size: var(--invocation-size);
 	margin-bottom: 0.55em;
 	transition: translate 0.28s ease;
 }
 .cover:has(.waving[data-field="groom"]) .invocation {
-	translate: 0 -1.5em;
+	translate: 0 calc(-1 * var(--greeting-lift));
 }
 .lotus {
 	margin: 0 auto;
@@ -336,7 +340,7 @@ footer h2 {
 	}
 	.cover {
 		font-size: min(3.65vw, 1.76cqh);
-		top: 41%;
+		--cover-center: 41cqh;
 	}
 	h1 {
 		font-size: 4.95em;
@@ -1905,10 +1909,8 @@ footer {
 }
 @media (max-aspect-ratio: 1/1) and (max-height: 760px) {
 	.cover {
-		top: 43%;
-	}
-	.cover:has(.waving[data-field="groom"]) .invocation {
-		translate: 0 -0.65em;
+		--cover-center: 43cqh;
+		--greeting-lift: calc(0.65 * var(--invocation-size));
 	}
 }
 @media (max-height: 500px) and (orientation: landscape) {
@@ -1916,7 +1918,7 @@ footer {
 		min-height: 470px;
 	}
 	.cover {
-		top: 43%;
+		--cover-center: 43cqh;
 		font-size: min(1.15vw, 1.7cqh);
 	}
 	.cover .label {
