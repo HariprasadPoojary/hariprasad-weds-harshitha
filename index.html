@@ -52,7 +52,7 @@
 		<meta property="og:image:height" content="630" />
 		<meta
 			property="og:image:alt"
-			content="Hariprasad Weds Harshitha · 11 April 2027 at 11:00 AM IST · Bharath Scout and Guides Kannada Bhavana, Moodbidri, Karnataka."
+			content="Hariprasad Weds Harshitha · 11 April 2027 at 11:00 AM · Bharath Scout and Guides Kannada Bhavana, Moodbidri, Karnataka."
 		/>
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1088,43 +1088,47 @@
 				<section class="events">
 					<p class="label" data-kn="ದಿನಾಂಕಗಳನ್ನು ನೆನಪಿಡಿ">Save the dates</p>
 					<h2 data-kn="ನಮ್ಮ ಸಂಭ್ರಮ">Our celebrations</h2>
-					<div class="mehendi">
-						<h3 data-kn="ಮೆಹಂದಿ">Mehendi</h3>
-						<time class="event-date" id="mehendiDate"></time>
-						<a
-							class="btn"
-							download="Mehendi.ics"
-							id="mehendiCalendar"
-							><svg><use href="#cal" /></svg><span data-kn="ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ">Add to calendar</span></a
-						>
+					<div class="celebrations">
+						<article class="mehendi">
+							<img src="assets/mehendi.webp" alt="" width="1080" height="720" loading="lazy" />
+							<h3 data-kn="ಮೆಹಂದಿ">Mehendi</h3>
+							<time class="event-date" id="mehendiDate"></time>
+							<svg class="henna" viewBox="0 0 260 90" aria-hidden="true">
+								<g id="vine" stroke-width="1.2">
+									<path d="M126 55C90 32 87 77 55 60S27 30 12 44Q2 55 15 54Q22 53 17 48" />
+									<path d="M83 60C45 74 30 29 56 26C78 24 76 52 61 49C49 47 56 33 62 40" />
+									<path d="M48 47Q30 13 65 16Q86 19 84 40Q85 50 94 54Q63 69 48 47Z" />
+									<path stroke-dasharray=".5 4" stroke-width="2.5" d="M37 37C36 0 91 2 91 37Q90 44 99 48M33 55Q59 89 102 62" />
+									<path fill="currentColor" d="M38 40Q23 37 22 22Q33 23 38 40M96 52Q97 35 112 32Q109 46 96 52M88 59Q109 55 112 69Q99 71 88 59M60 71Q44 84 29 68Q41 64 60 71" />
+								</g>
+								<use href="#vine" transform="translate(260) scale(-1 1)" />
+								<use href="#lotus" x="104" y="24" width="52" height="34" />
+								<path fill="currentColor" d="M130 8l2 6-2 6-2-6ZM130 62l3 8-3 8-3-8Z" />
+							</svg>
+							<a class="btn" download="Mehendi.ics" id="mehendiCalendar">
+								<svg aria-hidden="true"><use href="#cal" /></svg>
+								<span data-kn="ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ">Add to calendar</span>
+							</a>
+						</article>
+						<article class="ceremony">
+							<img src="assets/wedding.webp" alt="" width="1080" height="720" loading="lazy" />
+							<h3 data-kn="ವಿವಾಹ">Wedding</h3>
+							<time class="event-date" id="weddingDate"></time>
+							<p class="muhurtha">
+								<span class="label" data-kn="ಮುಹೂರ್ತ">Muhurtha</span>
+								<strong data-field="time"></strong>
+							</p>
+							<a class="btn" download="Wedding.ics" id="weddingCalendar" aria-label="Add wedding to calendar">
+								<svg aria-hidden="true"><use href="#cal" /></svg>
+								<span data-kn="ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ">Add to calendar</span>
+							</a>
+						</article>
 					</div>
-					<article class="ceremony">
-						<svg class="lotus" aria-hidden="true">
-							<use href="#lotus" />
-						</svg>
-						<h3 data-kn="ವಿವಾಹ">Wedding</h3>
-						<time class="event-date" id="weddingDate"></time>
-						<p class="muhurtha">
-							<span class="label"><span data-kn="ಮುಹೂರ್ತ">Muhurtha</span></span
-							><strong data-field="time"></strong>
-						</p>
-						<address data-field="venue"></address>
-						<a
-							class="btn"
-							download="Wedding.ics"
-							id="weddingCalendar"
-							aria-label="Add wedding to calendar"
-							><svg><use href="#cal" /></svg><span data-kn="ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ">Add to calendar</span></a
-						>
-					</article>
 				</section>
 				<section class="venue">
 					<p class="label" data-kn="ದಾರಿ ಸೂಚನೆ">Getting there</p>
 					<h2 data-kn="ವಿವಾಹ ಸ್ಥಳ">Wedding venue</h2>
-					<address>
-						<span data-field="venue"></span
-						><small data-field="code"></small>
-					</address>
+					<address data-field="venue"></address>
 					<!-- Optional: paste the Google Maps “Embed a map” src link into src on this iframe to override the JSON plus code. -->
 					<iframe
 						title="Wedding venue" data-kn-title="ವಿವಾಹ ಸ್ಥಳ"

@@ -268,16 +268,6 @@ small {
 	letter-spacing: -0.025em;
 	margin-bottom: 0.16em;
 }
-article {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-}
-article .serif {
-	font-size: 26px;
-	color: var(--ink);
-	margin-top: 20px;
-}
 address {
 	font-style: normal;
 	margin: 20px 0 28px;
@@ -303,9 +293,6 @@ address {
 .btn:hover,
 #music:hover {
 	background: #5e1621;
-}
-article .btn {
-	margin-top: auto;
 }
 .venue {
 	background: #f8ecd2;
@@ -665,19 +652,6 @@ html.unsealing {
 	font-weight: inherit;
 }
 
-.mehendi {
-	margin-top: 44px;
-}
-
-.events address {
-	margin: 12px auto 24px;
-}
-.ceremony {
-	margin-top: 52px;
-}
-.ceremony .lotus {
-	margin-bottom: 18px;
-}
 .gifts {
 	color: var(--wine);
 	font-weight: 600;
@@ -727,8 +701,7 @@ footer h2.label {
 	height: 1px;
 	background: linear-gradient(90deg, transparent, #b47a29);
 }
-.cover-time::after,
-.event-date::after {
+.cover-time::after {
 	rotate: 180deg;
 }
 .cover .down {
@@ -740,54 +713,158 @@ footer h2.label {
 		margin-top: 0.89em;
 	}
 }
-/* A shared date treatment for both calendar entries. */
+/* Two painted arches with a gold rim and a shared calendar layout. */
+.events {
+	background: radial-gradient(ellipse at 50% 52%, #f7d69988, transparent 72%);
+}
+.events > .label {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 8px;
+}
+.events > .label::before,
+.events > .label::after {
+	content: "";
+	width: 7px;
+	height: 7px;
+	background: #bc8024;
+	rotate: 45deg;
+	box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px #bc802488;
+}
+.celebrations {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(32px, 4.5vw, 64px);
+	max-width: 984px;
+	margin: clamp(34px, 4vw, 52px) auto 0;
+}
+.celebrations article {
+	--silk: #73182c;
+	--light: #a93442;
+	--foil: #ffda90;
+	--arch: min(17vw, 186px);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	padding-bottom: 32px;
+	border-radius: 50% 50% 22px 22px / var(--arch) var(--arch) 22px 22px;
+	color: #fff6df;
+	background:
+		radial-gradient(ellipse at 50% 32%, var(--light), transparent 67%),
+		var(--silk);
+	box-shadow:
+		0 0 0 2px #ca913d,
+		0 0 0 6px var(--paper),
+		0 0 0 7px #c38a36,
+		0 16px 32px #63350426;
+}
+.celebrations .mehendi {
+	--silk: #074039;
+	--light: #1c7054;
+}
+.celebrations img {
+	display: block;
+	width: 100%;
+	height: auto;
+	mask-image: linear-gradient(black 73%, transparent);
+}
+.celebrations article::after {
+	content: "";
+	position: absolute;
+	inset: 7px;
+	border: 1px solid #ffda9099;
+	border-radius: 50% 50% 16px 16px / calc(var(--arch) - 7px) calc(var(--arch) - 7px) 16px 16px;
+	pointer-events: none;
+}
 .events h3 {
-	font: italic 500 clamp(35px, 4vw, 48px)/1.2 var(--title);
+	font: italic 500 clamp(46px, 5vw, 62px)/1.1 var(--title);
+	color: var(--foil);
+	margin-top: -5%;
+	position: relative;
 }
 .event-date {
 	display: grid;
 	grid-template-columns: 1fr auto 1fr;
 	align-items: center;
-	width: min(100%, 490px);
-	margin: 14px auto 20px;
+	width: 82%;
+	margin: 12px auto 0;
 	gap: 0 12px;
-	font: 600 clamp(36px, 7vw, 56px)/1.12 var(--title);
-	color: var(--wine);
+	font: 600 clamp(32px, 4vw, 44px)/1.12 var(--title);
 }
 .event-date::before,
 .event-date::after {
 	grid-row: 1;
 	width: 100%;
-	font-size: 12px;
+	background: linear-gradient(90deg, transparent, var(--foil));
 }
 .event-date::after {
 	grid-column: 3;
-	rotate: 0deg;
-	background: linear-gradient(90deg, #b47a29, transparent);
+	background: linear-gradient(90deg, var(--foil), transparent);
 }
-.weekday {
+.events .weekday {
 	grid-column: 2;
 	grid-row: 1;
-	color: #80501e;
+	font: 600 12px/1.5 "Plus Jakarta Sans", Arial, sans-serif;
+	letter-spacing: 0.24em;
+}
+.date,
+.full-date {
+	font-variant-numeric: lining-nums;
 }
 .full-date {
 	grid-column: 1/-1;
 	margin-top: 6px;
 }
+.celebrations .label,
+.henna {
+	color: var(--foil);
+}
+.henna {
+	width: 60%;
+	height: auto;
+	margin: auto;
+}
 .muhurtha {
 	display: grid;
 	gap: 4px;
+	margin: auto;
+	padding: 18px 16px 24px;
 }
 .muhurtha strong {
-	font:
-		600 clamp(26px, 4vw, 34px)/1.25 "Plus Jakarta Sans",
-		Arial,
-		sans-serif;
-	letter-spacing: 0.02em;
-	color: var(--wine);
+	font-size: clamp(21px, 2vw, 25px);
+	line-height: 1.4;
 }
-.events .ceremony address {
-	margin-top: 18px;
+.celebrations .btn {
+	background: linear-gradient(115deg, #ffd68a, #fff0c4, #ffda90);
+	color: var(--silk);
+	box-shadow: 0 4px 12px #21090030;
+	transition: transform 0.25s, box-shadow 0.25s;
+}
+.celebrations .btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 5px 18px #ffcc7244;
+}
+.celebrations .btn:focus-visible {
+	outline-color: white;
+}
+@media (max-width: 760px) {
+	.celebrations {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: 440px;
+		gap: 42px;
+	}
+	.celebrations article {
+		--arch: min(35vw, 176px);
+	}
+	.henna {
+		width: 44%;
+		margin: 10px auto 16px;
+	}
 }
 /* Separate layers give the portrait and the gold tracery different depths. */
 #invitation {
@@ -1998,6 +2075,15 @@ html[lang="kn"] :is(.intro, .blessing, .pair p) {
 	font-size: clamp(18px, 2vw, 25px);
 	line-height: 1.9;
 }
-html[lang="kn"] :is(.events h2, .venue h2, #countTitle, .signature, .full-date) {
+html[lang="kn"] :is(.events h2, .venue h2, #countTitle, .signature) {
 	font-size: clamp(24px, 6vw, 44px);
+}
+html[lang="kn"] .events h3 {
+	font-size: clamp(32px, 3.5vw, 42px);
+}
+html[lang="kn"] .events .weekday {
+	font-size: 15px;
+}
+html[lang="kn"] .full-date {
+	font-size: clamp(22px, 2.6vw, 30px);
 }

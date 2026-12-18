@@ -121,14 +121,13 @@ function updateContent(data, kn) {
 	const period = hour < 5 ? "ರಾತ್ರಿ" : hour < 12 ? "ಬೆಳಿಗ್ಗೆ"
 		: hour < 16 ? "ಮಧ್ಯಾಹ್ನ" : hour < 19 ? "ಸಂಜೆ" : "ರಾತ್ರಿ";
 	const time = kn
-		? period + " " + match[1] + ":" + match[2] + " IST"
-		: wedding_muhurath + " IST";
+		? period + " " + match[1] + ":" + match[2]
+		: wedding_muhurath;
 	const fields = {
 		date,
 		time,
 		names,
 		venue,
-		code: kn ? "ಪ್ಲಸ್ ಕೋಡ್ · " + code.split(" ")[0] : "Plus code · " + code,
 		place: venue.split(",").slice(-2).join(",").trim(),
 	};
 	for (const role of ["groom", "bride"]) {

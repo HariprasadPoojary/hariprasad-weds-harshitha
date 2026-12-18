@@ -216,7 +216,7 @@ function animate() {
 		eventDates.forEach((date, i) => {
 			const shown = smooth(clamp((height - dates[i]) / (height * 0.37)));
 			date.style.setProperty("--rule", shown);
-			date.style.setProperty("--date-scale", 0.58 + 0.42 * shown);
+			date.style.setProperty("--date-scale", 0.94 + 0.06 * shown);
 		});
 		count.style.setProperty("--turn", (1 - offset / height) * 144 + "deg");
 	}
