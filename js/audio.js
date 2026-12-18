@@ -8,9 +8,11 @@ player.loop = true;
 player.volume = 0.48;
 const music = $("#music");
 let wanted = true;
-function status(playing) {
+function status(playing, blocked = false) {
 	music.setAttribute("aria-pressed", String(playing));
-	music.title = playing ? "Pause music" : "Play music";
+	music.title = document.documentElement.lang === "kn"
+		? (playing ? "ಸಂಗೀತ ನಿಲ್ಲಿಸಿ" : "ಸಂಗೀತ ಆಲಿಸಿ")
+		: (playing ? "Pause music" : blocked ? "Tap for music" : "Play music");
 	music.setAttribute("aria-label", music.title);
 }
 // A soft plucked pentatonic melody over a drone, rendered once as a looping WAV.
@@ -112,11 +114,7 @@ function play() {
 	if (!wanted || !player.paused) return;
 	player.play().catch((error) => {
 		if (!player.paused || error.name === "AbortError") return;
-		status(false);
-		if (wanted && error.name === "NotAllowedError") {
-			music.title = "Tap for music";
-			music.setAttribute("aria-label", music.title);
-		}
+		status(false, wanted && error.name === "NotAllowedError");
 	});
 }
 player.onplaying = () => status(true);

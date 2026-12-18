@@ -1,19 +1,36 @@
 {
 	"wedding_date": "2027-04-11",
 	"wedding_muhurath": "11:00 AM",
-	"wedding_venue": "Bharath Scout and Guides Kannada Bhavana, Moodbidri, Karnataka",
-	"wedding_venue_plus_code": "3X9R+G6 Moodbidri, Karnataka",
 	"mehendi_date": "2027-04-09",
-	"groom": {
-		"name": "Hariprasad",
-		"father_name": "Shri Janardhana",
-		"mother_name": "Smt. Jayanti",
-		"address": "Sampige, Moodbidri, Karnataka"
+	"wedding_venue_plus_code": "3X9R+G6 Moodbidri, Karnataka",
+	"en": {
+		"wedding_venue": "Bharath Scout and Guides Kannada Bhavana, Moodbidri, Karnataka",
+		"groom": {
+			"name": "Hariprasad",
+			"father_name": "Shri Janardhana",
+			"mother_name": "Smt. Jayanti",
+			"address": "Sampige, Moodbidri, Karnataka"
+		},
+		"bride": {
+			"name": "Harshitha",
+			"father_name": "Shri Kamalaksha",
+			"mother_name": "Smt. Geetha",
+			"address": "Beeranthabail, Kasaragod, Kerala"
+		}
 	},
-	"bride": {
-		"name": "Harshitha",
-		"father_name": "Shri Kamalaksha",
-		"mother_name": "Smt. Geetha",
-		"address": "Beeranthabail, Kasaragod, Kerala"
+	"kn": {
+		"wedding_venue": "ಭಾರತ್ ಸ್ಕೌಟ್ ಮತ್ತು ಗೈಡ್ಸ್ ಕನ್ನಡ ಭವನ, ಮೂಡುಬಿದಿರೆ, ಕರ್ನಾಟಕ",
+		"groom": {
+			"name": "ಹರಿಪ್ರಸಾದ್",
+			"father_name": "ಶ್ರೀ ಜನಾರ್ದನ",
+			"mother_name": "ಶ್ರೀಮತಿ ಜಯಂತಿ",
+			"address": "ಸಂಪಿಗೆ, ಮೂಡುಬಿದಿರೆ, ಕರ್ನಾಟಕ"
+		},
+		"bride": {
+			"name": "ಹರ್ಷಿತಾ",
+			"father_name": "ಶ್ರೀ ಕಮಲಾಕ್ಷ",
+			"mother_name": "ಶ್ರೀಮತಿ ಗೀತಾ",
+			"address": "ಬೀರಂತಬೈಲ್, ಕಾಸರಗೋಡು, ಕೇರಳ"
+		}
 	}
 }

@@ -1952,3 +1952,78 @@ footer {
 	animation: none;
 	width: clamp(13px, 0.25em, 26px);
 }
+
+#language {
+	position: fixed;
+	z-index: 3;
+	left: max(14px, env(safe-area-inset-left));
+	bottom: calc(21px + env(safe-area-inset-bottom));
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	min-height: 48px;
+	padding: 0 14px;
+	border: 1px solid #f9d493;
+	border-radius: 30px;
+	background: var(--wine);
+	color: #fff4da;
+	box-shadow: 0 3px 14px #34160940;
+	font: 600 15px/1.6 "Plus Jakarta Sans", "Noto Serif Kannada", sans-serif;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+#language svg {
+	width: 20px;
+	height: 20px;
+}
+#language:hover {
+	background: #631625;
+}
+.timer small {
+	font: inherit;
+}
+footer {
+	padding-bottom: calc(90px + env(safe-area-inset-bottom));
+}
+
+/* Give Kannada vowel signs room above and below the text. */
+html[lang="kn"] {
+	--title: "Noto Serif Kannada", "Kannada Sangam MN", Tunga, serif;
+}
+html[lang="kn"] :is(body, .label, .timer div, .btn, .quick, .cover-time, .place, .back) {
+	font-family: var(--title);
+	letter-spacing: normal;
+}
+html[lang="kn"] :is(h1, h2, h3, .intro, .blessing, .signature, .amp, em, .full-date, .pair p) {
+	letter-spacing: normal;
+	font-style: normal;
+	line-height: 1.55;
+}
+html[lang="kn"] .cover h1 {
+	font-size: min(4.6em, 13vw);
+	line-height: 1.3;
+}
+html[lang="kn"] .amp {
+	margin: 0.15em auto;
+}
+html[lang="kn"] .cover .label {
+	font-size: max(13px, 1em);
+	margin: 0.65em auto 1em;
+}
+html[lang="kn"] .cover .date {
+	font-size: min(1.55em, 5vw);
+	line-height: 1.65;
+}
+html[lang="kn"] .quick a {
+	padding: 0 10px;
+}
+html[lang="kn"] .couple-names {
+	font-size: clamp(18px, 5.3vw, 50px);
+}
+html[lang="kn"] :is(.intro, .blessing, .pair p) {
+	font-size: clamp(18px, 2vw, 25px);
+	line-height: 1.9;
+}
+html[lang="kn"] :is(.events h2, .venue h2, #countTitle, .signature, .full-date) {
+	font-size: clamp(24px, 6vw, 44px);
+}

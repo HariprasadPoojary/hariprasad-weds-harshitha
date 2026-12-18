@@ -498,7 +498,6 @@ function wireGreetings() {
 		});
 	}
 	document.querySelectorAll(".name-trigger").forEach((button) => {
-		button.title = "Wave hello to " + button.textContent;
 		button.addEventListener("click", () => wave(button));
 	});
 	return () =>
@@ -738,6 +737,11 @@ function wireBells(coast) {
 		button.className = "bell";
 		button.type = "button";
 		button.title = "Tap or drag to ring";
+		button.dataset.knTitle = "ಬಾರಿಸಲು ತಟ್ಟಿ ಅಥವಾ ಎಳೆಯಿರಿ";
+		button.dataset.knAriaLabel = [
+			"ಎಡದ ದೊಡ್ಡ ಗಂಟೆ ಬಾರಿಸಿ", "ಎಡದ ಸಣ್ಣ ಗಂಟೆ ಬಾರಿಸಿ",
+			"ಬಲದ ಸಣ್ಣ ಗಂಟೆ ಬಾರಿಸಿ", "ಬಲದ ದೊಡ್ಡ ಗಂಟೆ ಬಾರಿಸಿ",
+		][i];
 		button.setAttribute("aria-label", "Ring the " + name + " bell");
 		const paper = document.createElement("canvas");
 		const brass = document.createElement("canvas");

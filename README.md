@@ -4,7 +4,9 @@ The invitation runs as a static website. Guests only need the GitHub Pages link.
 
 ## Updating the invitation
 
-Edit `data.json` for the event dates, time, names, venue and addresses. Use YYYY-MM-DD for dates and a time like `11:00 AM` in India Standard Time. Keep the last two comma-separated parts of the venue as the town and state. Update the Plus Code too if the venue changes.
+In `data.json`, keep the event dates, wedding time and Plus Code at the top level. Use YYYY-MM-DD for dates and a time like `11:00 AM` in India Standard Time.
+
+Edit the names, addresses and venue in both `en` (English) and `kn` (Kannada). Keep the town and state as the last two comma-separated parts of each venue. Update the shared Plus Code if the venue changes. The WhatsApp preview uses the English details.
 
 Replace `song.mp3` to change the music. The invitation tries to start the song on load and retries on the first interaction if the browser blocks autoplay.
 

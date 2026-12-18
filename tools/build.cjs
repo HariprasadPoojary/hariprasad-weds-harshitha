@@ -7,7 +7,8 @@ const { chromium } = require("playwright");
 const root = path.resolve(__dirname, "..");
 const out = path.join(root, "_site");
 const data = require("../data.json");
-const { groom, bride, wedding_date, wedding_muhurath, wedding_venue } = data;
+const { wedding_date, wedding_muhurath } = data;
+const { groom, bride, wedding_venue } = data.en;
 const names = groom.name + " & " + bride.name;
 const date = new Intl.DateTimeFormat("en-GB", {
 	day: "numeric",

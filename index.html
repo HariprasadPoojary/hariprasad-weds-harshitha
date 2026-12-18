@@ -790,6 +790,14 @@
 			<button class="btn" id="retry" hidden>Try again</button>
 		</div>
 		<div id="invitationPage" hidden>
+			<button type="button" id="language" lang="kn" aria-label="ಕನ್ನಡಕ್ಕೆ ಬದಲಿಸಿ">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="12" cy="12" r="10" />
+					<ellipse cx="12" cy="12" rx="4.5" ry="10" />
+					<path d="M2 12h20" />
+				</svg>
+				<span>ಕನ್ನಡ</span>
+			</button>
 			<header class="hero" id="top" tabindex="-1">
 				<div class="coast">
 					<picture aria-hidden="true">
@@ -820,7 +828,7 @@
 					<button
 						type="button"
 						class="river-touch"
-						aria-label="Make ripples on the river"
+						aria-label="Make ripples on the river" data-kn-aria-label="ನದಿಯಲ್ಲಿ ಅಲೆಗಳನ್ನು ಮೂಡಿಸಿ"
 					></button>
 					<div class="ferry" aria-hidden="true">
 						<svg viewBox="0 0 120 36">
@@ -843,8 +851,8 @@
 					<button
 						type="button"
 						class="palm"
-						aria-label="Shake the left coconut palm"
-						title="Tap or drag to shake"
+						aria-label="Shake the left coconut palm" data-kn-aria-label="ಎಡದ ತೆಂಗಿನ ಮರವನ್ನು ಅಲುಗಿಸಿ"
+						title="Tap or drag to shake" data-kn-title="ಅಲುಗಿಸಲು ತಟ್ಟಿ ಅಥವಾ ಎಳೆಯಿರಿ"
 					>
 						<svg
 							aria-hidden="true"
@@ -870,8 +878,8 @@
 					<button
 						type="button"
 						class="palm east"
-						aria-label="Shake the right coconut palm"
-						title="Tap or drag to shake"
+						aria-label="Shake the right coconut palm" data-kn-aria-label="ಬಲದ ತೆಂಗಿನ ಮರವನ್ನು ಅಲುಗಿಸಿ"
+						title="Tap or drag to shake" data-kn-title="ಅಲುಗಿಸಲು ತಟ್ಟಿ ಅಥವಾ ಎಳೆಯಿರಿ"
 					>
 						<svg
 							aria-hidden="true"
@@ -913,24 +921,24 @@
 					</div>
 				</div>
 				<div class="cover">
-					<p class="invocation" lang="kn">॥ ಶ್ರೀ ಮಹಾಗಣಪತಯೇ ನಮಃ ॥</p>
+					<p class="invocation" data-kn="॥ ಶ್ರೀ ಮಹಾಗಣಪತಯೇ ನಮಃ ॥">॥ Shri Mahaganapataye Namah ॥</p>
 					<button
 						type="button"
 						class="scatter-lotus"
-						aria-label="Scatter flower petals"
+						aria-label="Scatter flower petals" data-kn-aria-label="ಹೂವಿನ ದಳಗಳನ್ನು ಚೆಲ್ಲಿ"
 					>
 						<svg class="lotus" aria-hidden="true">
 							<use href="#lotus" />
 						</svg>
 					</button>
-					<p class="label">Wedding Invitation</p>
+					<p class="label" data-kn="ವಿವಾಹ ಆಮಂತ್ರಣ">Wedding Invitation</p>
 					<h1>
 						<button
 							type="button"
 							class="name-trigger"
 							data-field="groom"
 						></button>
-						<span class="amp">Weds</span>
+						<span class="amp" data-kn="ಮತ್ತು">Weds</span>
 						<button
 							type="button"
 							class="name-trigger"
@@ -940,10 +948,10 @@
 					<p class="date" data-field="date"></p>
 					<p class="cover-time" data-field="time"></p>
 					<p class="place" data-field="place"></p>
-					<nav class="quick" aria-label="Wedding shortcuts">
+					<nav class="quick" aria-label="Wedding shortcuts" data-kn-aria-label="ವಿವಾಹದ ಪ್ರಮುಖ ಕೊಂಡಿಗಳು">
 						<a id="saveDate" download="Wedding.ics"
 							><svg aria-hidden="true"><use href="#cal" /></svg
-							>Save the date</a
+							><span data-kn="ದಿನಾಂಕ ಉಳಿಸಿ">Save the date</span></a
 						>
 						<a
 							id="directions"
@@ -954,13 +962,13 @@
 									d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"
 								/>
 								<circle cx="12" cy="10" r="3" /></svg
-							>Directions</a
+							><span data-kn="ದಾರಿ ನೋಡಿ">Directions</span></a
 						>
 					</nav>
 					<a
 						class="down"
 						href="#invitation"
-						aria-label="View invitation details"
+						aria-label="View invitation details" data-kn-aria-label="ಆಮಂತ್ರಣದ ವಿವರಗಳನ್ನು ನೋಡಿ"
 						><svg viewBox="0 0 24 24">
 							<path d="M12 4v16m-7-7 7 7 7-7" /></svg
 					></a>
@@ -977,7 +985,7 @@
 							<button
 								type="button"
 								class="lamp"
-								aria-label="Swing the left diya"
+								aria-label="Swing the left diya" data-kn-aria-label="ಎಡದ ದೀಪವನ್ನು ತೂಗಿಸಿ"
 							>
 								<span class="pendant" aria-hidden="true">
 									<svg viewBox="0 0 100 117">
@@ -994,7 +1002,7 @@
 							<button
 								type="button"
 								class="lamp right"
-								aria-label="Swing the right diya"
+								aria-label="Swing the right diya" data-kn-aria-label="ಬಲದ ದೀಪವನ್ನು ತೂಗಿಸಿ"
 							>
 								<span class="pendant" aria-hidden="true">
 									<svg viewBox="0 0 100 117">
@@ -1017,10 +1025,10 @@
 							<button
 								class="portrait"
 								type="button"
-								aria-label="Swirl the petals around Sri Radha-Krishna"
+								aria-label="Swirl the petals around Sri Radha-Krishna" data-kn-aria-label="ಶ್ರೀ ರಾಧಾ–ಕೃಷ್ಣರ ಸುತ್ತ ಹೂವಿನ ದಳಗಳನ್ನು ತಿರುಗಿಸಿ"
 							>
 								<img
-									alt="Sri Radha beside Sri Krishna playing the flute, framed by pink lotuses"
+									alt="Sri Radha beside Sri Krishna playing the flute, framed by pink lotuses" data-kn-alt="ಗುಲಾಬಿ ಕಮಲಗಳ ನಡುವೆ ಕೊಳಲೂದುತ್ತಿರುವ ಶ್ರೀಕೃಷ್ಣ ಮತ್ತು ಪಕ್ಕದಲ್ಲಿ ಶ್ರೀರಾಧೆ"
 									loading="lazy"
 									decoding="async"
 									width="720"
@@ -1039,7 +1047,7 @@
 							class="name-trigger"
 							data-field="groom"
 						></button>
-						<em>Weds</em>
+						<em data-kn="ಮತ್ತು">Weds</em>
 						<button
 							type="button"
 							class="name-trigger"
@@ -1047,20 +1055,18 @@
 						></button>
 					</h2>
 					<p class="intro">
-						With the blessings of our elders and the grace of
-						<strong>Sri Radha–Krishna</strong>, we joyfully invite
-						you to celebrate our wedding.
+						<span data-kn="ಹಿರಿಯರ ಆಶೀರ್ವಾದ ಮತ್ತು ">With the blessings of our elders and the grace of </span><strong data-kn="ಶ್ರೀ ರಾಧಾ–ಕೃಷ್ಣರ">Sri Radha–Krishna</strong><span data-kn=" ಕೃಪೆಯಿಂದ ನಡೆಯುವ ನಮ್ಮ ವಿವಾಹ ಮಹೋತ್ಸವಕ್ಕೆ ನಿಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತೇವೆ.">, we joyfully invite you to celebrate our wedding.</span>
 					</p>
 					<div class="pair">
 						<div>
-							<h3 class="label">Groom’s parents</h3>
+							<h3 class="label" data-kn="ವರನ ತಂದೆ ತಾಯಿ">Groom’s parents</h3>
 							<p>
 								<span data-field="groomParents"></span>
 							</p>
 							<small data-field="groomAddress"></small>
 						</div>
 						<div>
-							<h3 class="label">Bride’s parents</h3>
+							<h3 class="label" data-kn="ವಧುವಿನ ತಂದೆ ತಾಯಿ">Bride’s parents</h3>
 							<p>
 								<span data-field="brideParents"></span>
 							</p>
@@ -1080,34 +1086,34 @@
 						role="timer"
 						aria-labelledby="countTitle"
 					>
-						<div><span>00</span>Days</div>
-						<div><span>00</span>Hours</div>
-						<div><span>00</span>Minutes</div>
-						<div><span>00</span>Seconds</div>
+						<div><span>00</span><small data-kn="ದಿನ">Days</small></div>
+						<div><span>00</span><small data-kn="ಗಂಟೆ">Hours</small></div>
+						<div><span>00</span><small data-kn="ನಿಮಿಷ">Minutes</small></div>
+						<div><span>00</span><small data-kn="ಸೆಕೆಂಡ್">Seconds</small></div>
 					</div>
-					<h2 id="countTitle">Until our wedding</h2>
+					<h2 id="countTitle" data-kn="ನಮ್ಮ ಮದುವೆಗೆ ಇನ್ನು">Until our wedding</h2>
 				</section>
 				<section class="events">
-					<p class="label">Save the dates</p>
-					<h2>Our celebrations</h2>
+					<p class="label" data-kn="ದಿನಾಂಕಗಳನ್ನು ನೆನಪಿಡಿ">Save the dates</p>
+					<h2 data-kn="ನಮ್ಮ ಸಂಭ್ರಮ">Our celebrations</h2>
 					<div class="mehendi">
-						<h3>Mehendi</h3>
+						<h3 data-kn="ಮೆಹಂದಿ">Mehendi</h3>
 						<time class="event-date" id="mehendiDate"></time>
 						<a
 							class="btn"
 							download="Mehendi.ics"
 							id="mehendiCalendar"
-							><svg><use href="#cal" /></svg>Add to calendar</a
+							><svg><use href="#cal" /></svg><span data-kn="ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ">Add to calendar</span></a
 						>
 					</div>
 					<article class="ceremony">
 						<svg class="lotus" aria-hidden="true">
 							<use href="#lotus" />
 						</svg>
-						<h3>Wedding</h3>
+						<h3 data-kn="ವಿವಾಹ">Wedding</h3>
 						<time class="event-date" id="weddingDate"></time>
 						<p class="muhurtha">
-							<span class="label">Muhurtha</span
+							<span class="label"><span data-kn="ಮುಹೂರ್ತ">Muhurtha</span></span
 							><strong data-field="time"></strong>
 						</p>
 						<address data-field="venue"></address>
@@ -1116,20 +1122,20 @@
 							download="Wedding.ics"
 							id="weddingCalendar"
 							aria-label="Add wedding to calendar"
-							><svg><use href="#cal" /></svg>Add to calendar</a
+							><svg><use href="#cal" /></svg><span data-kn="ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ">Add to calendar</span></a
 						>
 					</article>
 				</section>
 				<section class="venue">
-					<p class="label">Getting there</p>
-					<h2>Wedding venue</h2>
+					<p class="label" data-kn="ದಾರಿ ಸೂಚನೆ">Getting there</p>
+					<h2 data-kn="ವಿವಾಹ ಸ್ಥಳ">Wedding venue</h2>
 					<address>
 						<span data-field="venue"></span
 						><small data-field="code"></small>
 					</address>
 					<!-- Optional: paste the Google Maps “Embed a map” src link into src on this iframe to override the JSON plus code. -->
 					<iframe
-						title="Wedding venue"
+						title="Wedding venue" data-kn-title="ವಿವಾಹ ಸ್ಥಳ"
 						loading="lazy"
 						allowfullscreen
 						referrerpolicy="no-referrer-when-downgrade"
@@ -1140,7 +1146,7 @@
 								d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"
 							/>
 							<circle cx="12" cy="10" r="3" /></svg
-						>Open in Google Maps</a
+						><span data-kn="ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ">Open in Google Maps</span></a
 					>
 				</section>
 			</main>
@@ -1148,19 +1154,18 @@
 				<svg class="lotus" aria-hidden="true">
 					<use href="#lotus" />
 				</svg>
-				<p class="blessing">
+				<p class="blessing" data-kn="ನಮ್ಮ ದಾಂಪತ್ಯ ಜೀವನ ಪ್ರೀತಿ, ನಗು ಮತ್ತು ಮಮತೆಯಿಂದ ತುಂಬಿರಲಿ ಎಂದು ನಿಮ್ಮ ಆಶೀರ್ವಾದ ಕೋರುತ್ತೇವೆ. ನಮ್ಮ ಸಂಭ್ರಮದಲ್ಲಿ ನೀವೂ ಭಾಗಿಯಾಗಿ.">
 					As we begin our life together, we seek your blessings for a
 					home filled with love, laughter and kindness. We can’t wait
 					to celebrate with you.
 				</p>
-				<p class="gifts">
+				<p class="gifts" data-kn="ನಿಮ್ಮ ಆಶೀರ್ವಾದವೇ ನಮಗೆ ಉಡುಗೊರೆ.">
 					Your blessings are the only gift we ask for.
 				</p>
-				<p class="signature">
-					With love,<br /><span data-field="names"></span>
+				<p class="signature"><span data-kn="ಪ್ರೀತಿಯಿಂದ,">With love,</span><br /><span data-field="names"></span>
 				</p>
-				<p class="invocation" lang="kn">॥ ಹರೇ ಕೃಷ್ಣ ॥</p>
-				<h2 class="label">Share the invitation</h2>
+				<p class="invocation" data-kn="॥ ಹರೇ ಕೃಷ್ಣ ॥">॥ Hare Krishna ॥</p>
+				<h2 class="label" data-kn="ಆಮಂತ್ರಣ ಹಂಚಿಕೊಳ್ಳಿ">Share the invitation</h2>
 				<div class="links">
 					<a
 						class="btn"
@@ -1174,16 +1179,16 @@
 								stroke="none"
 								d="M8 6q-3 2 0 6t7 5q3 0 3-3l-3-1.5-1.5 1.4q-3-1-4-4L11 9 9.5 6Z"
 							/></svg
-						>WhatsApp</a
+						><span data-kn="ವಾಟ್ಸಾಪ್">WhatsApp</span></a
 					>
 					<a class="btn" id="email"
 						><svg viewBox="0 0 24 24">
 							<rect x="2" y="4" width="20" height="16" rx="3" />
 							<path d="m3 6 9 7 9-7" /></svg
-						>Email</a
+						><span data-kn="ಇಮೇಲ್">Email</span></a
 					>
 				</div>
-				<a class="back" href="#top">↑ Back to the invitation</a>
+				<a class="back" href="#top" data-kn="↑ ಆಮಂತ್ರಣಕ್ಕೆ ಹಿಂತಿರುಗಿ">↑ Back to the invitation</a>
 			</footer>
 			<button
 				id="music"
