@@ -59,7 +59,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap"
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Noto+Serif+Kannada:wght@600&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap"
 		/>
 		<style>
 			* {
@@ -142,10 +142,22 @@
 			}
 			.cover {
 				position: absolute;
-				top: 42%;
+				top: 44%;
 				transform: translateY(-50%);
 				width: 100%;
 				font-size: min(1.15vw, 1.94cqh);
+			}
+			.invocation {
+				color: #8a4219;
+				font: 600 clamp(15px, 2.2vw, 23px)/1.65 "Noto Serif Kannada", "Kannada Sangam MN", Tunga, serif;
+			}
+			.cover .invocation {
+				font-size: clamp(13px, min(4vw, 2.35cqh), 23px);
+				margin-bottom: 0.55em;
+				transition: translate 0.28s ease;
+			}
+			.cover:has(.waving[data-field="groom"]) .invocation {
+				translate: 0 -1.5em;
 			}
 			.lotus {
 				margin: 0 auto;
@@ -272,8 +284,10 @@
 			}
 			.timer span {
 				display: block;
-				font: 500 clamp(40px, 7vw, 74px)/1.15 var(--title);
-				font-variant-numeric: tabular-nums;
+				font: 500 clamp(34px, 10vw, 68px)/1.15 "Segoe UI", Roboto, Arial, sans-serif;
+				font-variant-numeric: lining-nums tabular-nums;
+				letter-spacing: -0.025em;
+				margin-bottom: 0.16em;
 			}
 			article {
 				display: flex;
@@ -722,9 +736,12 @@
 				margin-bottom: 18px;
 			}
 			.signature {
-				margin: 25px auto 46px;
+				margin: 25px auto 14px;
 				font: italic 500 clamp(32px, 4vw, 50px)/1.2 var(--title);
 				color: var(--wine);
+			}
+			footer .invocation {
+				margin-bottom: 26px;
 			}
 			footer h2.label {
 				font:
@@ -968,6 +985,8 @@
 				inset: 0;
 				width: 100%;
 				height: 100%;
+				/* Keep the drift area stable when the mobile toolbar retracts. */
+				height: 100lvh;
 				pointer-events: none;
 			}
 			/* Keep the map, controls and event details in front of the petals. */
@@ -1755,12 +1774,15 @@
 				opacity: 0;
 				pointer-events: none;
 			}
-			.cover h1:has(.waving[data-field="bride"]) [data-field="groom"] {
-				translate: 0 -0.68em;
+			.cover h1 .greeting {
+				width: 1.24em;
 			}
-			@media (min-aspect-ratio: 3/2) {
+			.cover h1:has(.waving[data-field="bride"]) [data-field="groom"] {
+				translate: 0 -0.48em;
+			}
+			@media (aspect-ratio > 1/1) {
 				.cover h1 .greeting {
-					max-width: 12.4cqh;
+					width: min(1.05em, 12.4cqh);
 				}
 				.cover
 					h1:has(.waving[data-field="bride"])
@@ -2746,6 +2768,7 @@
 					</div>
 				</div>
 				<div class="cover">
+					<p class="invocation" lang="kn">॥ ಶ್ರೀ ಮಹಾಗಣಪತಯೇ ನಮಃ ॥</p>
 					<button
 						type="button"
 						class="scatter-lotus"
@@ -2972,6 +2995,7 @@
 				<p class="signature">
 					With love,<br /><span data-field="names"></span>
 				</p>
+				<p class="invocation" lang="kn">॥ ಹರೇ ಕೃಷ್ಣ ॥</p>
 				<h2 class="label">Share the invitation</h2>
 				<div class="links">
 					<a
@@ -4422,20 +4446,21 @@
 				const cursor = { x: 0, y: 0, power: 0, until: 0 };
 				const drawRing = petalRing($("#petal-ring"), flowers, cursor);
 				const limit = (value) => Math.max(0, Math.min(1, value));
-				let width, height, last, frame, nameArea;
-				let time = 0,
-					shiftX = 0,
-					shiftY = 0,
-					scroll = scrollY;
+				let width, height, scale, last, frame, nameArea;
+				let time = 0, previousScroll = scrollY;
 
 				function resize() {
-					width = Math.max(1, canvas.clientWidth);
-					height = Math.max(1, canvas.clientHeight);
-					const scale = Math.min(
+					const w = Math.max(1, canvas.clientWidth);
+					const h = Math.max(1, canvas.clientHeight);
+					const ratio = Math.min(
 						devicePixelRatio,
 						2,
-						Math.sqrt(2000000 / (width * height)),
+						Math.sqrt(2000000 / (w * h)),
 					);
+					if (width === w && height === h && scale === ratio) return;
+					width = w;
+					height = h;
+					scale = ratio;
 					canvas.width = Math.round(width * scale);
 					canvas.height = Math.round(height * scale);
 					ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -4461,21 +4486,19 @@
 					petals.length = count;
 				}
 
+				// Browsers cancel the pointer when a touch becomes a scroll.
+				// Wait for release so that only deliberate touches disturb the petals.
 				function point(event) {
-					const touch = event.touches?.[0];
-					cursor.x = (touch || event).clientX;
-					cursor.y = (touch || event).clientY;
-					cursor.until =
-						performance.now() +
-						(touch || event.pointerType === "touch" ? 900 : 1800);
+					const touch = event.pointerType === "touch";
+					if (touch && event.type !== "pointerup") return;
+					if (event.type === "pointermove" &&
+						event.clientX === cursor.x && event.clientY === cursor.y) return;
+					cursor.x = event.clientX;
+					cursor.y = event.clientY;
+					cursor.until = performance.now() + (touch ? 900 : 1800);
 				}
-				for (const event of [
-					"pointerdown",
-					"pointermove",
-					"touchmove",
-				]) {
-					addEventListener(event, point, { passive: true });
-				}
+				addEventListener("pointermove", point, { passive: true });
+				addEventListener("pointerup", point, { passive: true });
 				document.documentElement.addEventListener(
 					"pointerleave",
 					(e) => {
@@ -4503,41 +4526,27 @@
 
 				function draw(now) {
 					frame = requestAnimationFrame(draw);
-					const elapsed = now - last;
-					if (
-						elapsed < 31 &&
-						cursor.power < 0.05 &&
-						Math.abs(scrollY - scroll) < 1
-					)
-						return;
-					const dt = Math.min(0.05, elapsed / 1000);
+					const dt = Math.min(0.05, (now - last) / 1000);
 					last = now;
 					time += dt;
 					const ease = 1 - Math.exp(-7 * dt);
-					const travel = (scrollY - scroll) * ease;
-					scroll += travel;
+					// Use this frame's signed movement only. Cap large jumps without
+					// carrying any unconsumed distance over to the next frame.
+					const delta = scrollY - previousScroll;
+					previousScroll = scrollY;
+					const travel = Math.sign(delta) * Math.min(Math.abs(delta), 1200 * dt);
 					cursor.power +=
 						((now < cursor.until ? 1 : 0) - cursor.power) * ease;
-					shiftX +=
-						((cursor.x / width - 0.5) * cursor.power - shiftX) *
-						ease;
-					shiftY +=
-						((cursor.y / height - 0.5) * cursor.power - shiftY) *
-						ease;
 					const reach = Math.max(155, Math.min(270, width * 0.25));
 					drawRing(time, dt, travel);
 					ctx.clearRect(0, 0, width, height);
 					for (const p of petals) {
 						const d = p.depth;
 						const sway = p.phase + time * (0.45 + 0.48 * d);
-						p.v +=
-							((14 + 28 * d) * dt - travel * (0.09 + 0.38 * d)) /
-							(height + 60);
+						p.v += ((14 + 28 * d) * dt - travel * (0.09 + 0.38 * d)) / (height + 60);
 						p.v -= Math.floor(p.v);
-						const x =
-							p.u * width +
-							(Math.sin(sway) * 0.48 - shiftX) * (20 + 54 * d);
-						const y = p.v * (height + 60) - 30 - shiftY * 60 * d;
+						const x = p.u * width + Math.sin(sway) * 0.48 * (20 + 54 * d);
+						const y = p.v * (height + 60) - 30;
 						const dx = cursor.x - x,
 							dy = cursor.y - y;
 						const pull =
@@ -4598,7 +4607,7 @@
 					cancelAnimationFrame(frame);
 					if (document.hidden) return;
 					last = performance.now();
-					scroll = scrollY;
+					previousScroll = scrollY;
 					frame = requestAnimationFrame(draw);
 				}
 				document.addEventListener("visibilitychange", resume);
